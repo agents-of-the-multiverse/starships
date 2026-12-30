@@ -1,0 +1,19 @@
+{
+  "name": "starships",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deck-plan editor for ships (ship-drawing/1): a static site, standalone or embedded through postMessage. By Agents of the Multiverse.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://starships.ofthemultiverse.org/",
+  "repository": { "type": "git", "url": "https://github.com/agents-of-the-multiverse/starships.git" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "sh scripts/build.sh",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1 --directory _site"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

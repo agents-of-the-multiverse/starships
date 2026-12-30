@@ -1,0 +1,14 @@
+{
+  "$comment": "Origins that may embed this editor in an iframe and talk to it (postMessage contract v1, see README). The page's own origin always may. An entry is a bare origin; one * may stand for one part of a host name. 'examples' is not read: to let OpenBastion embed the editor, move its line into 'hosts'.",
+  "hosts": [
+    "https://agents.ofthemultiverse.org",
+    "https://charsheet-demo.netlify.app",
+    "https://*--charsheet-demo.netlify.app",
+    "https://aotm.justplaybo.it",
+    "http://localhost:4200",
+    "http://127.0.0.1:4200"
+  ],
+  "examples": [
+    "https://www.fantasymaps.org"
+  ]
+}

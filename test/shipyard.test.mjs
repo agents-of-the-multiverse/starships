@@ -1,19 +1,19 @@
-// The shipyard's geometry, adapters and document (src/shipyard): node --test scripts/shipyard.test.mjs
+// The editor's geometry, adapters and document (web/): node --test test/shipyard.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { KITS, KIT_IDS } from '../src/shipyard/kits.js';
-import * as G from '../src/shipyard/geometry.js';
-import { ADAPTERS, itemsFor } from '../src/shipyard/adapters.js';
-import { renderPlan, renderSheet, renderPortrait, describe } from '../src/shipyard/render.js';
-import { planPicture } from '../src/shipyard/plan.js';
-import { STRINGS } from '../src/shipyard/i18n.js';
+import { KITS, KIT_IDS } from '../web/kits.js';
+import * as G from '../web/geometry.js';
+import { ADAPTERS, itemsFor } from '../web/adapters.js';
+import { renderPlan, renderSheet, renderPortrait, describe } from '../web/render.js';
+import { planPicture } from '../web/plan.js';
+import { STRINGS } from '../web/i18n.js';
 
 const require = createRequire(import.meta.url);
 const Ajv2020 = require('ajv/dist/2020.js');
 const addFormats = require('ajv-formats');
-const schema = JSON.parse(readFileSync(new URL('../src/shipyard/ship-drawing-1.schema.json', import.meta.url)));
+const schema = JSON.parse(readFileSync(new URL('../schema/ship-drawing-1.schema.json', import.meta.url)));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 const valid = ajv.compile(schema);
@@ -153,7 +153,7 @@ test('schema: a new drawing, one with parts, openings and renders, and what norm
   ok(d);
   ok(G.normalize(d));
   for (const id of KIT_IDS) ok(G.normalize({ ...drawing(id) }));
-  ok(JSON.parse(readFileSync(new URL('../src/shipyard/ship-drawing-1.schema.json', import.meta.url))).$id ? d : d);
+  ok(JSON.parse(readFileSync(new URL('../schema/ship-drawing-1.schema.json', import.meta.url))).$id ? d : d);
 });
 
 test('normalize: a hostile or broken drawing comes out safe and valid', () => {
@@ -260,7 +260,7 @@ test('words: English and Italian have the same keys', () => {
 });
 
 test('no ad-like names in the page', () => {
-  const html = readFileSync(new URL('../src/shipyard/index.html', import.meta.url), 'utf8') + readFileSync(new URL('../src/shipyard/shipyard.css', import.meta.url), 'utf8') + readFileSync(new URL('../src/shipyard/app.js', import.meta.url), 'utf8');
+  const html = ['index.html', 'embed.html', '404.html', 'shipyard.css', 'app.js'].map((f) => readFileSync(new URL('../web/' + f, import.meta.url), 'utf8')).join('\n');
   assert.doesNotMatch(html, /(class|id)="[^"]*(\bad-|-ad\b|\bads\b|banner|sponsor)/i);
   assert.doesNotMatch(html, /\.(ad-|ads\b)|banner|sponsor/i);
 });

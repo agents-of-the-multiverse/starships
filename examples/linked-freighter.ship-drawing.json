@@ -1,0 +1,146 @@
+{
+  "format": "ship-drawing/1",
+  "id": "sd-example-linked1",
+  "name": "Kite",
+  "kit": {
+    "id": "generic/wedge",
+    "version": 1,
+    "licence": "CC0-1.0"
+  },
+  "params": {
+    "length": 24,
+    "beam": 12,
+    "nose": 0.5,
+    "stern": 0.75
+  },
+  "grid": {
+    "cell": 2,
+    "unit": "m"
+  },
+  "decks": [
+    {
+      "id": 0,
+      "name": "Main deck"
+    }
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "deck": 0,
+      "rects": [
+        [
+          11,
+          5,
+          4,
+          3
+        ]
+      ],
+      "meta": {
+        "energy": "0"
+      },
+      "kind": "module",
+      "label": "Cargo hold",
+      "link": {
+        "sheet": "coriolis2e/ship",
+        "field": "system.modules.m1"
+      }
+    },
+    {
+      "id": "p2",
+      "deck": 0,
+      "rects": [
+        [
+          11,
+          8,
+          4,
+          3
+        ]
+      ],
+      "meta": {
+        "energy": "1"
+      },
+      "kind": "module",
+      "label": "Sick bay",
+      "link": {
+        "sheet": "coriolis2e/ship",
+        "field": "system.modules.m2"
+      }
+    },
+    {
+      "id": "p3",
+      "deck": 0,
+      "rects": [
+        [
+          12,
+          3,
+          2,
+          2
+        ]
+      ],
+      "meta": {},
+      "kind": "weapon",
+      "label": "Twin cannon",
+      "link": {
+        "sheet": "coriolis2e/ship",
+        "field": "system.weapons.w1"
+      }
+    },
+    {
+      "id": "p4",
+      "deck": 0,
+      "rects": [
+        [
+          8,
+          6,
+          3,
+          2
+        ]
+      ],
+      "meta": {},
+      "kind": "station",
+      "label": "Pilot",
+      "link": {
+        "sheet": "coriolis2e/ship",
+        "field": "system.positions.pilot"
+      }
+    },
+    {
+      "id": "p5",
+      "deck": 0,
+      "rects": [
+        [
+          15,
+          5,
+          3,
+          3
+        ]
+      ],
+      "meta": {},
+      "kind": "other",
+      "label": "Galley"
+    }
+  ],
+  "openings": [],
+  "sheet": {
+    "kind": "coriolis2e/ship"
+  },
+  "licence": {
+    "drawing": "CC0-1.0",
+    "kit": "CC0-1.0",
+    "attribution": "Example drawing, Agents of the Multiverse"
+  },
+  "provenance": {
+    "app": "starships",
+    "version": "1",
+    "updated": "2026-12-30T12:00:00.000Z"
+  },
+  "renders": [
+    {
+      "view": "top",
+      "deck": 0,
+      "type": "image/png",
+      "url": "https://example.org/renders/kite-top.png",
+      "made": "2026-12-30T12:00:00.000Z"
+    }
+  ]
+}
