@@ -103,7 +103,7 @@
   "$defs": {
     "procedural": {
       "type": "object",
-      "description": "The parameters of starships/procedural, all optional (a missing one takes its default): palette {hull, accent, glow, window} as #rrggbb, detail, greebles, weathering, windows (0 to 1), engine (the nozzles' style), deckHeight (squares, for kits whose deck height is not a kit parameter), seed (the small details; else one from the drawing's id).",
+      "description": "The parameters of starships/procedural, all optional (a missing one takes its default): palette {hull, accent, glow, window} as #rrggbb, detail, greebles, weathering, windows (0 to 1), engine (the nozzles' style), seed (the small details; else one from the drawing's id).",
       "properties": {
         "palette": { "type": "object", "properties": { "hull": { "$ref": "#/$defs/colour" }, "accent": { "$ref": "#/$defs/colour" }, "glow": { "$ref": "#/$defs/colour" }, "window": { "$ref": "#/$defs/colour" } }, "additionalProperties": false },
         "detail": { "enum": ["low", "medium", "high"] },
@@ -111,7 +111,7 @@
         "weathering": { "type": "number", "minimum": 0, "maximum": 1 },
         "windows": { "type": "number", "minimum": 0, "maximum": 1 },
         "engine": { "enum": ["bell", "ring", "slot"] },
-        "deckHeight": { "type": "number", "minimum": 0.75, "maximum": 3 },
+        "deckHeight": { "type": "number", "minimum": 0.75, "maximum": 3, "description": "Old drawings only: the deck height is now the kit's params.deckHeight; normalize moves it there." },
         "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
       },
       "additionalProperties": false

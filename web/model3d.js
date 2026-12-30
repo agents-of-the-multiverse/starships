@@ -1,6 +1,6 @@
 // The 3D model's own parameters (ship-drawing/1 `model3d` with generator `starships/procedural`):
-// a palette, a level of detail, how many small details, the engines' style, the deck height, the
-// weathering, the windows, a seed. Pure data, no three.js: normalize() and the page read it without
+// a palette, a level of detail, how many small details, the engines' style, the weathering, the
+// windows, a seed (the deck height is the kit's: params.deckHeight). Pure data, no three.js: normalize() and the page read it without
 // loading the 3D code. The model itself is always made again from the drawing and these (ship3d.js).
 
 export const GENERATOR = 'starships/procedural';
@@ -16,11 +16,10 @@ export const DEFAULTS = Object.freeze({
   weathering: 0.35,
   windows: 0.7,
   engine: 'bell',
-  deckHeight: 1.5,
 });
 
 /** Ranges of the numbers (min, max, step), for the page's sliders and for clamping. */
-export const RANGES = { greebles: [0, 1, 0.05], weathering: [0, 1, 0.05], windows: [0, 1, 0.05], deckHeight: [0.75, 3, 0.25] };
+export const RANGES = { greebles: [0, 1, 0.05], weathering: [0, 1, 0.05], windows: [0, 1, 0.05] };
 
 const num = (v, [min, max, step], def) => {
   const n = Number(v);
@@ -58,7 +57,6 @@ export function procParams(raw = {}) {
     weathering: num(r.weathering, RANGES.weathering, DEFAULTS.weathering),
     windows: num(r.windows, RANGES.windows, DEFAULTS.windows),
     engine: ENGINES.includes(r.engine) ? r.engine : DEFAULTS.engine,
-    deckHeight: num(r.deckHeight, RANGES.deckHeight, DEFAULTS.deckHeight),
   };
   if (Number.isInteger(r.seed) && r.seed >= 0 && r.seed <= 0xffffffff) out.seed = r.seed;
   return out;
@@ -82,7 +80,7 @@ export function model3dBlock(d, params) {
   const pal = {};
   for (const [k, v] of Object.entries(p.palette)) if (v !== DEFAULTS.palette[k]) pal[k] = v;
   if (Object.keys(pal).length) keep.palette = pal;
-  for (const k of ['detail', 'greebles', 'weathering', 'windows', 'engine', 'deckHeight']) if (p[k] !== DEFAULTS[k]) keep[k] = p[k];
+  for (const k of ['detail', 'greebles', 'weathering', 'windows', 'engine']) if (p[k] !== DEFAULTS[k]) keep[k] = p[k];
   if (p.seed !== undefined) keep.seed = p.seed;
   const glb = d?.model3d?.generator === GENERATOR && typeof d.model3d.glb === 'string' ? { glb: d.model3d.glb } : {};
   return { generator: GENERATOR, version: GENERATOR_VERSION, params: keep, licence: d?.licence?.drawing || 'CC-BY-4.0', ...glb };

@@ -87,6 +87,11 @@ choices and yes/no boxes). Each kit says which keys it reads, their range, step 
 | `generic/lifting-body` | `length` 16–44 (24), `beam` 8–24 (14), `blunt` 0–1 (0.5) |
 | `generic/ring` | `diameter` 20–60 (30), `ring` 3–10 (5), `hub` 3–12 (6), `spokes` 2–6 (4) |
 | `generic/saucer` | the table below |
+| every kit | `deckHeight` 0.75–3 (1.5): a deck's height in squares |
+
+Every kit also has `deckHeight`, a deck's height in squares: how tall each deck stands in the 3D
+model, and for a kit of solids where each deck is sliced. (Drawings made before it was a kit
+parameter kept it as `model3d.params.deckHeight`; `normalize` moves it into `params`.)
 
 Lengths are in grid squares. A reader clamps each number into its range and rounds it to its
 step, keeps a choice only if it is one of the kit's words, takes `true`/`false` (or the strings
@@ -104,7 +109,7 @@ the hull card (min–max or the words, default; lengths in squares, angles in de
 | Nacelles | `nacelles` 0–6 (2): number; `nLength` 4–40 (20): length; `nDiam` 0.6–8 (2.4): diameter; `nShape` `cylinder` / `flattened` / `tapered` / `segmented` / `blade` (`cylinder`): shape; `nCap` yes/no (yes): glowing front caps; `nGrille` yes/no (yes): rear grilles; `nStrip` yes/no (yes): glowing strip on the inner side |
 | Pylons and placement | `nMount` `hull2` / `saucer` (`hull2`): pylons start from; `nLevel` `above` / `level` / `below` / `split` (`above`): nacelles sit; `pLen` 0–14 (6): pylon length; `pAngle` 0–90 (30): pylon angle (0 flat, 90 upright); `pSweep` -45–60 (20): pylon sweep back; `pShape` `blade` / `strut` / `twin` / `wing` (`blade`): pylon shape; `pChord` 0.1–0.8 (0.35): pylon depth (share of the nacelle); `nFore` -16–16 (0): nacelles forward or aft; `nSpread` 1–8 (3): spacing, two on a side |
 | Extra modules | `rollbar` yes/no (no): bar between the nacelles; `pod` 0–1 (0): pod on top (size); `wings` 0–1 (0): wings (span); `wSweep` -10–60 (30): wing sweep; `saucer2` 0–1 (0): second disc (size); `s2Pos` 0–1 (0.5): second disc: rear to front |
-| Decks | `deckHeight` 1–3 (1.5): deck height |
+| Decks | `deckHeight` 0.75–3 (1.5): deck height (every kit has it) |
 
 The disc's profile: `lens` both faces curved, `dome` a dome on top and a flat-ish bottom, `bowl`
 the other way round, `slab` flat with a rounded rim. The secondary hull's: `cigar`, `teardrop`,
@@ -186,7 +191,7 @@ optional, and the schema checks them (`$defs/procedural`):
 | `weathering` | 0–1, wear and grime on the textures | 0.35 |
 | `windows` | 0–1, the share of lit windows | 0.7 |
 | `engine` | `bell`, `ring`, `slot`: the nozzles' style | `bell` |
-| `deckHeight` | 0.75–3 squares, a deck's height (kits of outlines; a kit of solids has its own `deckHeight` in `params`) | 1.5 |
+| `deckHeight` | **old drawings only**: now `params.deckHeight`; `normalize` moves it there (when `params` has none) and drops it here | — |
 | `seed` | an integer 0–4294967295: the small details | from the drawing's `id` |
 
 The editor writes only what differs from the defaults, and `normalize` drops what is not in the
@@ -261,10 +266,12 @@ two differences:
 
 The 3D model is never stored: it is made again from the drawing (`web/ship3d.js`). Its units
 are metres: a square is `grid.cell` metres (`unit: "m"`), `grid.cell × 0.3048` (`"ft"`), or
-1.5 m (`"square"`). For a kit of outlines each deck is a slab of `model3d.params.deckHeight`
-squares, stacked in the order of their ids (deck 0 on top of -1…); for a kit of solids the decks
-are the slices above. A GLB from the editor faces glTF's front (the bow towards +Z, up +Y),
-centred on its box.
+1.5 m (`"square"`). For a kit of outlines each deck is a slab of `params.deckHeight` squares,
+stacked in the order of their ids (deck 0 on top of -1…); for a kit of solids the decks are the
+slices above. A GLB from the editor faces glTF's front (the bow towards +Z, up +Y) and stands on
+its **keel**: its lowest point at y = 0, centred in plan (x = z = 0), so a map or a tabletop puts
+it on the ground at its position (`buildShip` makes it so with `origin: 'keel'`; its default,
+`'centre'`, centres the box).
 
 ## Links: the sheet is the truth
 

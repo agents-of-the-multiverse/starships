@@ -6,7 +6,7 @@
 // drawing's id: the same document always makes the same model (no bitmaps, no outside assets).
 //
 //   buildShip(drawing, opts) → THREE.Group (metres, bow towards +x, up +y, starboard +z)
-//   exportGLB(group)         → ArrayBuffer (glTF binary: bow towards +Z, metres)
+//   exportGLB(group)         → ArrayBuffer (glTF binary: bow towards +Z, metres, on its keel at y = 0)
 //   renderPNG(group, opts)   → data URL of a picture; renderSprite(group, opts) → a top view, north up
 //
 // Original code (MIT). The idea of a parametric ship generator is common; nothing here comes from
@@ -504,8 +504,9 @@ const scaleRings = (rings, cx, cz, sx, sz, dx = 0) => rings.map((r) => r.map(([x
 
 /**
  * The 3D model of a drawing. opts: {textures: true, detail (overrides the drawing's), xray: false,
- * plumes: true, decks: 'drawing'}. Returns a Group in metres (bow +x, up +y, starboard +z, centred
- * on its box), with userData {metres, mps, triangles, seed, nozzles, parts}.
+ * plumes: true, origin: 'centre' | 'keel'}. Returns a Group in metres (bow +x, up +y, starboard +z;
+ * centred on its box, or with 'keel' its lowest point at y = 0, centred in plan), with userData
+ * {metres, mps, triangles, seed, origin, nozzles, parts}.
  */
 export function buildShip(drawing, opts = {}) {
   const d = G.normalize(drawing);
@@ -517,7 +518,7 @@ export function buildShip(drawing, opts = {}) {
   const H = G.hull(d);
   const kit = KITS[d.kit.id];
   const solids = !!H.sections;
-  const dh = solids ? kit.deckHeight(H.params) : mp.deckHeight;
+  const dh = H.params.deckHeight || 1.5;
   const { m, T } = materials(mp, seed, detail, opts.textures !== false);
   const B = { hull: new Batch(), accent: new Batch(), dark: new Batch(), glow: new Batch(), window: new Batch(), lights: new Batch(true) };
   const xray = new Map();     // kind → Batch
@@ -753,11 +754,13 @@ export function buildShip(drawing, opts = {}) {
       ship.add(s);
     }
   }
-  // centred on its box (rooms and sprites aside), in metres
+  // centred on its box (rooms and sprites aside), or on its keel (the lowest point at 0, centred in plan), in metres
   const bbox = new Box3();
   ship.children.forEach((c) => { if (!c.userData.noExport && c.geometry) bbox.expandByObject(c); });
   const centre = bbox.getCenter(new Vector3()), size = bbox.getSize(new Vector3());
-  ship.position.copy(centre).multiplyScalar(-1);
+  const origin = opts.origin === 'keel' ? 'keel' : 'centre';
+  const anchor = [centre.x, origin === 'keel' ? bbox.min.y : centre.y, centre.z];
+  ship.position.set(-anchor[0], -anchor[1], -anchor[2]);
   const root = new Group();
   root.name = ship.name;
   root.add(ship);
@@ -768,9 +771,9 @@ export function buildShip(drawing, opts = {}) {
   root.userData = {
     format: 'starships/3d', drawingId: d.id, seed, detail, mps,
     metres: { length: +(size.x * mps).toFixed(2), height: +(size.y * mps).toFixed(2), beam: +(size.z * mps).toFixed(2) },
-    centre: [centre.x, centre.y, centre.z], triangles,
-    nozzles: nozzles.map((n) => ({ pos: sub(n.pos, [centre.x, centre.y, centre.z]), dir: n.dir, r: n.r })),
-    parts: partsInfo.map((p) => ({ ...p, box: [p.box[0] - centre.x, p.box[1] - centre.y, p.box[2] - centre.z, p.box[3] - centre.x, p.box[4] - centre.y, p.box[5] - centre.z] })),
+    origin, anchor, triangles,
+    nozzles: nozzles.map((n) => ({ pos: sub(n.pos, anchor), dir: n.dir, r: n.r })),
+    parts: partsInfo.map((p) => ({ ...p, box: [p.box[0] - anchor[0], p.box[1] - anchor[1], p.box[2] - anchor[2], p.box[3] - anchor[0], p.box[4] - anchor[1], p.box[5] - anchor[2]] })),
   };
   return root;
 }
@@ -1230,7 +1233,10 @@ export function geometryHash(root) {
   return hash32(s).toString(16).padStart(8, '0');
 }
 
-/** The parts of the model that a GLB carries: no x-ray rooms, no glow sprites. Bow towards +Z, as glTF faces. */
+/**
+ * The parts of the model that a GLB carries: no x-ray rooms, no glow sprites. Bow towards +Z, as
+ * glTF faces; on its keel: the lowest point at y = 0, centred in plan (whatever the model's origin).
+ */
 export function forExport(root) {
   const out = new Group();
   out.name = root.name;
@@ -1238,6 +1244,10 @@ export function forExport(root) {
   turned.traverse((o) => { if (o.userData.noExport) o.visible = false; });
   turned.rotation.y = -Math.PI / 2;
   out.add(turned);
+  out.updateMatrixWorld(true);
+  const box = new Box3();
+  turned.traverse((o) => { if (o.isMesh && !o.userData.noExport) box.expandByObject(o); });
+  if (!box.isEmpty()) { const c = box.getCenter(new Vector3()); turned.position.set(-c.x, -box.min.y, -c.z); }
   out.userData = { generator: 'starships/procedural', drawingId: root.userData.drawingId, metres: root.userData.metres };
   return out;
 }
@@ -1258,6 +1268,12 @@ export async function loadGLB(src) {
   const g = new Group();
   const scene = gltf.scene;
   scene.rotation.y = Math.PI / 2;
+  // on its keel, centred in plan (a GLB of ours already is; another one may not be)
+  g.add(scene);
+  g.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(scene);
+  if (!box.isEmpty()) { const c = box.getCenter(new Vector3()); scene.position.set(-c.x, -box.min.y, -c.z); }
+  g.remove(scene);
   g.add(scene);
   g.name = scene.name || 'ship';
   return g;

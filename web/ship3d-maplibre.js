@@ -11,8 +11,9 @@
 //   ships.addShip({ id: 'tug', glb: 'https://example.org/tug.glb', lngLat: [8.92, 44.40], heading: 200 });
 //
 // heading: degrees clockwise from north (where the bow points); altitude: metres above the ground
-// of the model's centre (default: half its height, so it rests on the ground or the sea); scale: a
-// factor on the true size (1 = real size). Loaded on demand: none of three.js is fetched before.
+// of the ship's keel, its lowest point (default 0: it rests on the ground or the sea); scale: a
+// factor on the true size (1 = real size). A model sits on its keel, centred in plan, whether made
+// from a drawing or loaded from a GLB. Loaded on demand: none of three.js is fetched before.
 
 import { Camera, Scene, Matrix4, Vector3, Box3, AmbientLight, HemisphereLight } from './three.bundle.js';
 import { buildShip, loadGLB } from './ship3d.js';
@@ -40,7 +41,7 @@ export function shipLayer({ id = 'starships-ships', ships = [], exaggeration = 1
   async function place(s) {
     let obj;
     if (s.glb) obj = await loadGLB(s.glb);
-    else obj = buildShip(s.drawing, { detail: s.detail || detail, plumes: false });
+    else obj = buildShip(s.drawing, { detail: s.detail || detail, plumes: false, origin: 'keel' });
     const box = new Box3().setFromObject(obj), size = box.getSize(new Vector3());
     const entry = { ...s, obj, height: size.y, metres: { length: size.x, beam: size.z, height: size.y } };
     obj.visible = false;
@@ -73,7 +74,7 @@ export function shipLayer({ id = 'starships-ships', ships = [], exaggeration = 1
       const m = new Matrix4().fromArray(Array.from(raw));
       renderer.resetState();
       for (const e of list.values()) {
-        const c = mercator(e.lngLat, e.altitude ?? e.height / 2);
+        const c = mercator(e.lngLat, e.altitude ?? 0);
         const s = c.metre * k * (e.scale || 1);
         const l = new Matrix4().makeTranslation(c.x, c.y, c.z).scale(new Vector3(s, -s, s)).multiply(new Matrix4().makeRotationX(Math.PI / 2));
         e.obj.rotation.set(0, Math.PI / 2 - ((e.heading || 0) * Math.PI) / 180, 0);

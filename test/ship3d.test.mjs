@@ -193,6 +193,41 @@ test('details follow the parts: engines at the stern, more parts more triangles,
   assert.equal(xr.children[0].children.filter((c) => c.name.startsWith('room:')).length, new Set(d.parts.map((p) => p.kind)).size);
 });
 
+test('the deck height is every kit’s: params.deckHeight, carried over from an old model3d by normalize', () => {
+  for (const id of KIT_IDS) assert.ok(KITS[id].params.some((p) => p.key === 'deckHeight'), id);
+  const d = ex('free-courier.ship-drawing.json');
+  const { deckHeight, ...params } = d.params;
+  assert.equal(deckHeight, 1.5);
+  const old = { ...d, params, model3d: { generator: GENERATOR, version: '1', params: { deckHeight: 2.25, greebles: 0.2 }, licence: 'CC0-1.0' } };
+  assert.ok(valid(old), 'an old drawing still validates');
+  const n = G.normalize(old);
+  assert.equal(n.params.deckHeight, 2.25);
+  assert.deepEqual(n.model3d.params, { greebles: 0.2 });
+  assert.ok(valid(n));
+  assert.equal(G.normalize({ ...old, params: { ...params, deckHeight: 1 } }).params.deckHeight, 1, 'params win');
+  assert.equal(G.normalize({ ...d, params }).params.deckHeight, 1.5, 'the default');
+  // a taller deck, a taller ship
+  const h1 = buildShip(d, { textures: false }).userData.metres.height, h2 = buildShip({ ...d, params: { ...d.params, deckHeight: 3 } }, { textures: false }).userData.metres.height;
+  assert.ok(h2 > h1 * 1.5, `${h1} → ${h2}`);
+});
+
+test('on its keel: buildShip with origin keel, and every GLB, has its lowest point at 0, centred in plan', () => {
+  for (const d of [ex('disc-explorer.ship-drawing.json'), ex('linked-freighter.ship-drawing.json')]) {
+    const keel = buildShip(d, { textures: false, origin: 'keel' });
+    keel.updateMatrixWorld(true);
+    const b = new Box3();
+    keel.traverse((o) => { if (o.isMesh && !o.userData.noExport) b.expandByObject(o); });
+    assert.ok(Math.abs(b.min.y) < 1e-3 && Math.abs(b.min.x + b.max.x) < 1e-3 && Math.abs(b.min.z + b.max.z) < 1e-3, JSON.stringify(b));
+    for (const root of [keel, buildShip(d, { textures: false })]) {
+      const out = forExport(root);
+      out.updateMatrixWorld(true);
+      const g = new Box3();
+      out.traverse((o) => { if (o.isMesh && !o.userData.noExport) g.expandByObject(o); });
+      assert.ok(Math.abs(g.min.y) < 1e-3 && Math.abs(g.min.x + g.max.x) < 1e-3 && Math.abs(g.min.z + g.max.z) < 1e-3, 'GLB ' + JSON.stringify(g));
+    }
+  }
+});
+
 test('the GLB faces +Z (glTF’s front), in metres, without the x-ray or the glow sprites', () => {
   const root = buildShip(ex('disc-explorer.ship-drawing.json'), { textures: false, xray: true });
   const out = forExport(root);

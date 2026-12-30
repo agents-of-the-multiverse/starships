@@ -11,7 +11,8 @@
     "length": 30,
     "beam": 6,
     "fins": 0.5,
-    "nose": 0.5
+    "nose": 0.5,
+    "deckHeight": 1.5
   },
   "grid": {
     "cell": 2,

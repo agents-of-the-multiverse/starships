@@ -5,7 +5,6 @@
 import { buildShip, exportGLB } from './ship3d.js';
 import { viewer, renderPNG, renderSprite } from './ship3d-view.js';
 import { modelParams, procParams, RANGES, DETAILS, ENGINES, DEFAULTS } from './model3d.js';
-import { KITS } from './kits.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const PHONE = () => typeof matchMedia !== 'undefined' && (matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches);
@@ -27,8 +26,8 @@ export function mount3d(el, api) {
       <fieldset class="v3d-group"><legend>${esc(t('v3dLook'))}</legend>
         <label class="field">${esc(t('v3dDetail'))}<select id="v3d-detail">${DETAILS.map((k) => `<option value="${k}">${esc(t('v3dDetail_' + k))}</option>`).join('')}</select></label>
         <label class="field">${esc(t('v3dEngine'))}<select id="v3d-engine">${ENGINES.map((k) => `<option value="${k}">${esc(t('v3dEngine_' + k))}</option>`).join('')}</select></label>
-        ${['greebles', 'weathering', 'windows', 'deckHeight'].map((k) => `<label class="slider" data-row="${k}"><span>${esc(t('v3d_' + k))}</span><output id="v3d-o-${k}"></output><input type="range" data-num="${k}" min="${RANGES[k][0]}" max="${RANGES[k][1]}" step="${RANGES[k][2]}"></label>`).join('')}
-        <p class="hint" id="v3d-deck-note" hidden>${esc(t('v3dDeckNote'))}</p>
+        ${['greebles', 'weathering', 'windows'].map((k) => `<label class="slider" data-row="${k}"><span>${esc(t('v3d_' + k))}</span><output id="v3d-o-${k}"></output><input type="range" data-num="${k}" min="${RANGES[k][0]}" max="${RANGES[k][1]}" step="${RANGES[k][2]}"></label>`).join('')}
+        <p class="hint" id="v3d-deck-note">${esc(t('v3dDeckNote'))}</p>
         <label class="check"><input type="checkbox" id="v3d-xray"> <span>${esc(t('v3dXray'))}</span></label>
         <div class="v3d-actions">
           <button type="button" class="btn small" id="v3d-random">${esc(t('v3dRandom'))}</button>
@@ -84,12 +83,8 @@ export function mount3d(el, api) {
       const k = inp.dataset.num;
       if (document.activeElement !== inp) inp.value = p[k];
       inp.disabled = ro;
-      $('v3d-o-' + k).textContent = k === 'deckHeight' ? t('squares', { n: p[k] }) : Math.round(p[k] * 100) + '%';
+      $('v3d-o-' + k).textContent = Math.round(p[k] * 100) + '%';
     }
-    // a kit of solids takes its deck height from the hull's sliders (it shapes the decks)
-    const solids = !!KITS[d.kit.id]?.sections;
-    el.querySelector('[data-row="deckHeight"]').hidden = solids;
-    $('v3d-deck-note').hidden = !solids;
     $('v3d-random').disabled = ro;
   }
 

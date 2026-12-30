@@ -11,7 +11,8 @@
     "length": 24,
     "beam": 12,
     "nose": 0.5,
-    "stern": 0.75
+    "stern": 0.75,
+    "deckHeight": 1.5
   },
   "grid": {
     "cell": 2,

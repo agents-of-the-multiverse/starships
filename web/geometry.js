@@ -75,7 +75,10 @@ function squares(w, h, test) {
 }
 
 /** For a kit of solids, the height (in squares) where a deck is sliced, its middle: deck 0 at the disc's rim plane, one deck height per deck. */
-export const deckLevel = (d, deck) => deck * (kitOf(d.kit.id)?.deckHeight?.(paramsFor(d.kit.id, d.params)) || 1.5);
+export const deckLevel = (d, deck) => deck * deckHeightOf(d);
+
+/** A deck's height in squares (every kit has it in its params; 1.5 by default). */
+export const deckHeightOf = (d) => paramsFor(d.kit.id, d.params).deckHeight || 1.5;
 
 const deckCache = new Map();
 /**
@@ -112,7 +115,7 @@ export function deckHull(d, deck) {
 export function suggestDecks(d, min = 6) {
   const H = hull(d);
   if (!H.sections) return null;
-  const dh = kitOf(d.kit.id).deckHeight(H.params);
+  const dh = H.params.deckHeight;
   const ids = [];
   for (let id = Math.ceil(40 / dh); id >= -Math.ceil(40 / dh); id--) if (deckHull(d, id).cells.size >= min) ids.push(id);
   while (ids.length > LIMITS.decks) {
@@ -288,7 +291,8 @@ export function normalize(raw) {
     id: text(raw.id, 64) || newId(),
     name: text(raw.name, LIMITS.name) || 'Unnamed',
     kit: { id: kitId, version: kit.version, licence: kit.licence, ...(typeof raw.kit?.source === 'string' && /^https?:\/\//.test(raw.kit.source) ? { source: raw.kit.source.slice(0, 300) } : {}) },
-    params: paramsFor(kitId, raw.params),
+    // the deck height was model3d's own before it was every kit's: carried over from there
+    params: paramsFor(kitId, { ...(raw.model3d?.generator === GENERATOR && raw.params?.deckHeight === undefined && raw.model3d?.params?.deckHeight !== undefined ? { deckHeight: raw.model3d.params.deckHeight } : {}), ...(raw.params || {}) }),
     grid: { cell: Number(raw.grid?.cell) > 0 ? Math.min(1000, Number(raw.grid.cell)) : 2, unit: UNITS.includes(raw.grid?.unit) ? raw.grid.unit : 'm' },
     decks,
     parts: [],

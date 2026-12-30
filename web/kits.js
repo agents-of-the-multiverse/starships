@@ -18,6 +18,9 @@
 
 import { frame, footprint, section, contours, extents, CHOICES } from './spaceframe.js';
 
+/** Every kit's deck height, in squares: how tall a deck is in the 3D model (and, for a kit of solids, where each deck is sliced). */
+const DECK_HEIGHT = Object.freeze({ key: 'deckHeight', min: 0.75, max: 3, step: 0.25, def: 1.5, fmt: 'sq', label: { en: 'Deck height', it: 'Altezza dei ponti' } });
+
 const mirror = (top) => top.concat(top.slice().reverse().map(([x, y]) => [x, -y]));
 
 function circle(cx, cy, r, n = 72, a0 = 0, a1 = Math.PI * 2) {
@@ -40,6 +43,7 @@ export const KITS = {
       { key: 'beam', min: 8, max: 24, step: 1, def: 12, label: { en: 'Beam', it: 'Larghezza' } },
       { key: 'nose', min: 0, max: 1, step: 0.05, def: 0.5, label: { en: 'Bow taper', it: 'Rastremazione della prua' } },
       { key: 'stern', min: 0.4, max: 1, step: 0.05, def: 0.75, label: { en: 'Stern width', it: 'Larghezza della poppa' } },
+      DECK_HEIGHT,
     ],
     shape({ length: L, beam: B, nose, stern }) {
       const t = 0.25 + 0.5 * nose;
@@ -56,6 +60,7 @@ export const KITS = {
       { key: 'beam', min: 4, max: 12, step: 1, def: 6, label: { en: 'Beam', it: 'Larghezza' } },
       { key: 'fins', min: 0, max: 1, step: 0.05, def: 0.5, label: { en: 'Fin span', it: 'Apertura delle alette' } },
       { key: 'nose', min: 0, max: 1, step: 0.05, def: 0.5, label: { en: 'Nose length', it: 'Lunghezza del muso' } },
+      DECK_HEIGHT,
     ],
     shape({ length: L, beam: B, fins, nose }) {
       const w = B / 2, span = w * (1 + 1.8 * fins), root = L * (0.14 + 0.12 * fins), tip = L * (0.18 + 0.3 * nose);
@@ -72,6 +77,7 @@ export const KITS = {
       { key: 'beam', min: 10, max: 28, step: 1, def: 14, label: { en: 'Beam', it: 'Larghezza' } },
       { key: 'prow', min: 0.3, max: 1, step: 0.05, def: 0.75, label: { en: 'Prow width', it: 'Larghezza della prua' } },
       { key: 'waist', min: 0.3, max: 0.85, step: 0.05, def: 0.5, label: { en: 'Waist', it: 'Vita' } },
+      DECK_HEIGHT,
     ],
     shape({ length: L, beam: B, prow, waist }) {
       const h = B / 2, W = h * waist, P = h * prow;
@@ -88,6 +94,7 @@ export const KITS = {
       { key: 'beam', min: 8, max: 24, step: 1, def: 12, label: { en: 'Beam', it: 'Larghezza' } },
       { key: 'pods', min: 1, max: 4, step: 1, def: 2, label: { en: 'Cargo pods', it: 'Moduli cargo' } },
       { key: 'cab', min: 0.1, max: 0.3, step: 0.02, def: 0.18, label: { en: 'Cab length', it: 'Lunghezza della cabina' } },
+      DECK_HEIGHT,
     ],
     shape({ length: L, beam: B, pods, cab }) {
       const w = B / 2, sp = Math.max(1.5, w * 0.36), eng = L * 0.14, cabL = L * cab, cabW = w * 0.62;
@@ -110,6 +117,7 @@ export const KITS = {
       { key: 'length', min: 16, max: 44, step: 1, def: 24, label: { en: 'Length', it: 'Lunghezza' } },
       { key: 'beam', min: 8, max: 24, step: 1, def: 14, label: { en: 'Beam', it: 'Larghezza' } },
       { key: 'blunt', min: 0, max: 1, step: 0.05, def: 0.5, label: { en: 'Bluntness', it: 'Muso arrotondato' } },
+      DECK_HEIGHT,
     ],
     shape({ length: L, beam: B, blunt }) {
       const pts = [], N = 36, a = 1.8 - 1.2 * blunt;
@@ -128,6 +136,7 @@ export const KITS = {
       { key: 'ring', min: 3, max: 10, step: 1, def: 5, label: { en: 'Ring width', it: 'Larghezza dell’anello' } },
       { key: 'hub', min: 3, max: 12, step: 1, def: 6, label: { en: 'Hub radius', it: 'Raggio del mozzo' } },
       { key: 'spokes', min: 2, max: 6, step: 1, def: 4, label: { en: 'Spokes', it: 'Raggi' } },
+      DECK_HEIGHT,
     ],
     shape({ diameter, ring, hub, spokes }) {
       const R = diameter / 2, sw = 2.2, ri = Math.max(R - ring, 2), rh = Math.min(Math.max(hub, sw), ri - 2);
@@ -238,7 +247,7 @@ export const KITS = {
       { key: 'wSweep', min: -10, max: 60, step: 5, def: 30, fmt: 'deg', group: 'extras', label: { en: 'Wing sweep', it: 'Freccia delle ali' } },
       { key: 'saucer2', min: 0, max: 1, step: 0.05, def: 0, fmt: 'pct', group: 'extras', label: { en: 'Second disc (size)', it: 'Secondo disco (dimensione)' } },
       { key: 's2Pos', min: 0, max: 1, step: 0.05, def: 0.5, fmt: 'pct', group: 'extras', label: { en: 'Second disc: rear to front', it: 'Secondo disco: da poppa a prua' } },
-      { key: 'deckHeight', min: 1, max: 3, step: 0.25, def: 1.5, fmt: 'sq', group: 'decks', label: { en: 'Deck height', it: 'Altezza dei ponti' } },
+      { ...DECK_HEIGHT, group: 'decks' },
     ],
     // Generic archetypes with our own names and proportions, to start from. A user's own presets are
     // their files (starships-preset/1), never shipped here.
@@ -257,7 +266,6 @@ export const KITS = {
     /** The field of the deck at height h (kit coordinates), negative inside. */
     sectionField(p, h) { return section(frame(p), h); },
     footprintField(p) { return footprint(frame(p)); },
-    deckHeight: (p) => p.deckHeight,
   },
 };
 

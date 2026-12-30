@@ -134,12 +134,13 @@ The same drawing always gives the same model: the small details are seeded by th
 (or `model3d.params.seed`, which "New random details" changes).
 
 The colours (hull, trim, engine glow, windows), the detail level, the small details, the wear,
-the lit windows, the nozzles' style and the deck height are kept in the drawing as `model3d`
+the lit windows and the nozzles' style are kept in the drawing as `model3d`
 (generator `starships/procedural`, docs/FORMAT.md): only what differs from the defaults. The
 textures (panels, panel lines, grime, the windows, the glow) are drawn on a canvas at load: no
 picture files. A phone starts at low detail.
 
-Exports: **GLB** (glTF binary, metres, the bow towards +Z as glTF faces, the textures inside: for
+Exports: **GLB** (glTF binary, metres, the bow towards +Z as glTF faces, standing on its keel
+at y = 0 and centred in plan, the textures inside: for
 map tools, Foundry VTT, Owlbear Rodeo, Blender), **PNG** (a picture, 1600×1200) and a **map
 marker** (the ship from above, bow up, transparent, with its metres per pixel in the message).
 
@@ -147,7 +148,7 @@ In code (`await import('<editor>/ship3d.js')`):
 
 ```js
 const { buildShip, exportGLB } = await import('https://starships.ofthemultiverse.org/ship3d.js');
-const ship = buildShip(drawing, { detail: 'low' });      // a THREE.Group in metres, bow +x
+const ship = buildShip(drawing, { detail: 'low', origin: 'keel' });   // a THREE.Group in metres, bow +x, keel at y = 0
 const glb = await exportGLB(ship);                       // an ArrayBuffer
 ```
 
@@ -170,7 +171,8 @@ map.addLayer({ id: 'kite-flat', type: 'raster', source: 'kite-flat' });
 ```
 
 `heading` is in degrees clockwise from north (where the bow points), `altitude` in metres above
-the ground of the model's centre (by default half its height: it rests on the ground or the sea),
+the ground of the ship's keel, its lowest point (by default 0: it rests on the ground or the sea;
+a model from a drawing or from any GLB stands on its keel, centred in plan),
 and the size comes from the drawing's grid (a square of 2 m, 5 ft…; a plain square counts as
 1.5 m). `/map-demo.html` shows a few ships over a harbour on OpenFreeMap's open tiles (no key),
 one of them loaded from a GLB, and a flat marker.
