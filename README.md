@@ -9,8 +9,16 @@ back.
 
 Live at **https://starships.ofthemultiverse.org/**.
 
-- Six original hull kits (wedge freighter, needle courier, long cruiser, brick hauler, lifting
-  body, station ring), CC0.
+- Seven original hull kits (wedge freighter, needle courier, long cruiser, brick hauler, lifting
+  body, station ring, and **disc and nacelles**: a parametric family with a disc, a neck, a
+  secondary hull, 0 to 6 nacelles on pylons and extra modules, each deck a slice of the ship at
+  its height, with generic archetypes and presets of your own), CC0.
+- **A 3D model of every plan** (the 3D tab): made from the drawing itself (the hull, the decks,
+  the parts, the doors) with procedural textures drawn in code, a palette and details of your
+  own; export it as **GLB**, as a picture, or as a top-view **map marker**. Loaded only when the
+  tab opens.
+- **Ships on maps**: a MapLibre GL layer puts the 3D ships at a place, heading and altitude at
+  their real size (`web/ship3d-maplibre.js`, demo at `/map-demo.html`).
 - Parts never leave the hull nor cover each other; a smaller hull takes off what no longer fits
   (Undo brings it back). L-shaped rooms, up to 12 decks, undo and redo, touch, arrow keys.
 - **Free mode**: no sheet, the parts are rooms and modules you type yourself. **Sheet mode**:
@@ -26,7 +34,9 @@ Live at **https://starships.ofthemultiverse.org/**.
 > (https://starships.ofthemultiverse.org/, con parti scritte da te o prese da una scheda di prova)
 > o dentro un'altra pagina, che lo apre con una scheda e riceve la pianta (il contratto
 > postMessage qui sotto; le origini ammesse sono in `web/hosts.json`). Codice MIT; scafi e formato
-> CC0; le piante sono di chi le disegna (CC BY 4.0 se non dice altro).
+> CC0; le piante sono di chi le disegna (CC BY 4.0 se non dice altro). Ogni pianta ha anche il suo
+> **modello 3D** (scheda "Modello 3D", esportabile in GLB, PNG o come segnaposto per mappe), e le
+> navi si possono mettere su una mappa MapLibre a grandezza reale.
 
 ## Layout
 
@@ -38,7 +48,17 @@ web/                  the site, plain ES modules, no build step
   hosts.json          the origins allowed to embed the editor
   app.js              the page: state, drawing, pointer and keys, files, the host
   geometry.js         the hull, what fits where, openings, normalize, relabel (pure)
-  kits.js             the six hull kits (CC0)
+  kits.js             the seven hull kits (CC0)
+  spaceframe.js       the disc-and-nacelles kit's solids: slices, the view from above (pure)
+  model3d.js          the 3D model's own parameters (palette, detail…), safe and complete (pure)
+  ship3d.js           the 3D model of a drawing (three.js), GLB export and import
+  ship3d-view.js      the orbit view, a picture, the top view for map markers
+  ship3d-ui.js        the editor's 3D tab (loaded when it opens)
+  ship3d-maplibre.js  ships on a MapLibre GL map: a custom layer, flat markers
+  map-demo.html       a map with a few ships (open basemap, no key)
+  three.bundle.js     three.js 0.187.0 (MIT), tree-shaken: the core and OrbitControls
+  three-gltf.bundle.js  GLTFExporter and GLTFLoader (loaded on export / import only)
+  three-shared.js     the code both share (scripts/vendor-three.sh makes the three files)
   adapters.js         sheet adapters: which fields become parts
   render.js           SVG: the deck plan, the whole sheet (every deck, legend), the 4:3 portrait
   plan.js             for hosts: a stored drawing as a picture (planPicture)
@@ -47,10 +67,12 @@ web/                  the site, plain ES modules, no build step
   shipyard.css        the styles, light and dark
 schema/               ship-drawing-1.schema.json (JSON Schema 2020-12)
 docs/FORMAT.md        the ship-drawing/1 format: every field, links, renders, licences
-examples/             example drawings (free, linked to a sheet)
-test/                 node --test: geometry, adapters, schema, hosts
+examples/             example drawings (free, linked to a sheet, a disc-and-nacelles ship with model3d)
+test/                 node --test: geometry, adapters, schema, hosts, the 3D model (ship3d.golden.json)
 scripts/build.sh      copies the site into _site/ (what GitHub Pages publishes)
 scripts/smoke.mjs     a headless walk of the standalone page (Playwright)
+scripts/smoke3d.mjs   a headless walk of the 3D tab, the GLB, render3d and the map demo (WebGL by SwiftShader)
+scripts/vendor-three.sh  rebuilds the three.js files from npm (pinned)
 ```
 
 ## Run it
@@ -80,6 +102,14 @@ docker run --rm --network host -v "$PWD":/w -w /w mcr.microsoft.com/playwright:v
   sh -c 'npm i --no-save playwright@1.49.1 && node scripts/smoke.mjs'
 ```
 
+The 3D smoke (builds the examples and the archetypes in 3D, exports a GLB and validates it, asks
+the embedded editor for a GLB, screenshots the map demo; the map needs the network):
+
+```sh
+docker run --rm --network host -v "$PWD":/w -w /w mcr.microsoft.com/playwright:v1.49.1-noble \
+  sh -c 'npm i --no-save playwright@1.49.1 gltf-validator@2.0.0-dev.3.10 && node scripts/smoke3d.mjs'
+```
+
 ## Using it standalone
 
 The bar has **New**, **Open JSON**, **Save JSON**, **Export SVG**, **Export PNG**, the
@@ -91,7 +121,61 @@ may not keep it.
 Save JSON writes `<name>.ship-drawing.json` (ship-drawing/1); Export SVG the whole plan (every
 deck, the legend, the scale); Export PNG the same picture, 1600 px wide.
 
-## Embedding: the postMessage contract, version 1
+## The 3D model
+
+The **3D model** tab shows the drawing as a ship: the hull (each deck's outline stacked, with
+bevelled edges, or the disc-and-nacelles kit's solids), engines with their glow at the stern of
+each engine part's rows, turrets or launch boxes for weapons, dishes for sensors, emitters for
+shields, radiators for reactors, a bridge over the frontmost post (a "Bridge"/"Cockpit" label
+wins), cargo hatches, airlock collars and cargo doors from the openings, rows of windows along
+each deck, small surface details, navigation lights, and the kit's own features (the needle's
+spine, the cruiser's tower, the hauler's containers, the lifting body's wings, the station's spire).
+The same drawing always gives the same model: the small details are seeded by the drawing's id
+(or `model3d.params.seed`, which "New random details" changes).
+
+The colours (hull, trim, engine glow, windows), the detail level, the small details, the wear,
+the lit windows, the nozzles' style and the deck height are kept in the drawing as `model3d`
+(generator `starships/procedural`, docs/FORMAT.md): only what differs from the defaults. The
+textures (panels, panel lines, grime, the windows, the glow) are drawn on a canvas at load: no
+picture files. A phone starts at low detail.
+
+Exports: **GLB** (glTF binary, metres, the bow towards +Z as glTF faces, the textures inside: for
+map tools, Foundry VTT, Owlbear Rodeo, Blender), **PNG** (a picture, 1600×1200) and a **map
+marker** (the ship from above, bow up, transparent, with its metres per pixel in the message).
+
+In code (`await import('<editor>/ship3d.js')`):
+
+```js
+const { buildShip, exportGLB } = await import('https://starships.ofthemultiverse.org/ship3d.js');
+const ship = buildShip(drawing, { detail: 'low' });      // a THREE.Group in metres, bow +x
+const glb = await exportGLB(ship);                       // an ArrayBuffer
+```
+
+## Ships on a map (MapLibre GL)
+
+`web/ship3d-maplibre.js` is a MapLibre GL custom layer (v4 and v5) with no other dependency:
+
+```js
+import { shipLayer, shipSprite, spriteCorners } from 'https://starships.ofthemultiverse.org/ship3d-maplibre.js';
+const ships = shipLayer({ id: 'ships' });
+map.addLayer(ships);
+ships.addShip({ id: 'kite', drawing, lngLat: [8.93, 44.41], heading: 45, altitude: 120 });
+ships.addShip({ id: 'tug', glb: 'https://example.org/tug.glb', lngLat: [8.92, 44.40], heading: 200 });
+ships.setExaggeration(10);                                // ten times the real size
+
+// a flat marker at true size: an image source turned by the heading
+const s = shipSprite(drawing, { size: 512 });
+map.addSource('kite-flat', { type: 'image', url: s.png, coordinates: spriteCorners([8.93, 44.41], 45, s.lengthM, s.beamM) });
+map.addLayer({ id: 'kite-flat', type: 'raster', source: 'kite-flat' });
+```
+
+`heading` is in degrees clockwise from north (where the bow points), `altitude` in metres above
+the ground of the model's centre (by default half its height: it rests on the ground or the sea),
+and the size comes from the drawing's grid (a square of 2 m, 5 ft…; a plain square counts as
+1.5 m). `/map-demo.html` shows a few ships over a harbour on OpenFreeMap's open tiles (no key),
+one of them loaded from a GLB, and a flat marker.
+
+## Embedding: the postMessage contract, version 1 (1.1)
 
 Put the editor in an iframe and talk to it with `postMessage`. Messages are plain objects with a
 `type`. The contract is the same one AOTM uses (it was AOTM's shipyard).
@@ -107,6 +191,23 @@ editor → host  {type: 'ship-drawing:save', version: 1, drawing, svg, png}
 host → editor  {type: 'ship-drawing:saved'} | {type: 'ship-drawing:error', message}
 editor → host  {type: 'ship-drawing:cancel'}                       closed without saving
 ```
+
+Version **1.1** adds one optional request, backward compatible (`version` stays `1`; `ready` says
+`minor: 1, features: ['render3d']`, which a v1 host ignores):
+
+```
+host → editor  {type: 'ship-drawing:render3d', version: 1, id?, drawing?, model3d?,
+                what?: ['glb', 'png', 'sprite'], detail?: 'low'|'medium'|'high',
+                width?, height?, transparent?, size?}
+editor → host  {type: 'ship-drawing:rendered3d', version: 1, minor: 1, id, metres: {length, beam, height},
+                glb?: ArrayBuffer, png?: 'data:image/png…', sprite?: {png, width, height, metresPerPixel}}
+             | {type: 'ship-drawing:rendered3d', version: 1, minor: 1, id, error}
+```
+
+- `drawing` is the ship-drawing/1 to make (else the one open in the editor); `model3d` its 3D
+  parameters for this once. `what` defaults to `['glb']`; the GLB comes as a transferred
+  `ArrayBuffer`. It works before or after `open`, from an allowed origin only, and needs WebGL in
+  the editor's frame (a hidden iframe is fine).
 
 - `sheet.kind` picks the parts: an adapter's kind (below); `free`, an unknown kind or none
   gives free mode (parts of the user's own). `sheet.name` becomes the ship's name (read-only in
@@ -252,13 +353,22 @@ licences) into `_site/` and publishes it. The custom domain is `starships.ofthem
 
 AOTM serves a copy at `/shipyard/` from its own origin (its `scripts/vendor-starships.sh <commit>`
 copies `web/` at a commit, with AOTM's own `hosts.json`). Change the editor here, then vendor it
-again there.
+again there. The three.js files are flat in `web/` (no folder), so that copy takes them along;
+`three-shared.js`, `three.bundle.js` and `three-gltf.bundle.js` are about 690 KB (176 KB
+gzipped) and are fetched only when the 3D tab opens or a GLB is exported.
 
 ## Licences and credits
 
 - Code: **MIT** ([LICENSE](LICENSE)), © Agents of the Multiverse.
 - Hull kits and their outlines, the format, the schema and the examples: **CC0 1.0**
   ([KITS-LICENSE](KITS-LICENSE)). The kits are original shapes, drawn for this project.
+- The 3D generator, its parameters, its shapes and its textures are original work of this project
+  (MIT code; the textures are drawn by the code, no picture files). The disc-and-nacelles kit is
+  a generic family with archetypes of our own names and proportions: no franchise designs, names,
+  registries or insignia ship with it. Presets you make are your own files.
+- three.js 0.187.0 (MIT, © three.js authors), tree-shaken into `web/three*.js`, its licence
+  header kept. MapLibre GL (BSD-3) and OpenFreeMap / OpenMapTiles / OpenStreetMap data are loaded
+  by the map demo only, from their own servers.
 - Drawings are their authors'; the editor stamps them CC BY 4.0 unless the author says otherwise.
 - The adapters read the fields of sheets for some tabletop games by their sheet kinds; this
   project is not affiliated with those games' publishers and uses none of their text or art.

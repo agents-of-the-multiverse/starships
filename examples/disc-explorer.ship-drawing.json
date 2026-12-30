@@ -1,0 +1,294 @@
+{
+  "format": "ship-drawing/1",
+  "id": "sd-example-disc1",
+  "name": "Long Patience",
+  "kit": {
+    "id": "generic/saucer",
+    "version": 1,
+    "licence": "CC0-1.0"
+  },
+  "params": {
+    "saucer": true,
+    "sLength": 30,
+    "sWidth": 1,
+    "sThick": 5,
+    "sRim": 0.3,
+    "sProfile": "lens",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.6,
+    "sEngines": 0.6,
+    "neck": 5,
+    "neckAngle": 30,
+    "neckChord": 5,
+    "neckWidth": 2.5,
+    "neckPos": 0.4,
+    "hull2": true,
+    "hLength": 26,
+    "hWidth": 6,
+    "hHeight": 6,
+    "hProfile": "cigar",
+    "hTaper": 0.45,
+    "hJoin": 0.25,
+    "dish": 0.7,
+    "dishPos": 0,
+    "bay": 0.6,
+    "nacelles": 2,
+    "nLength": 24,
+    "nDiam": 2.6,
+    "nShape": "cylinder",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "above",
+    "pLen": 7,
+    "pAngle": 35,
+    "pSweep": 25,
+    "pShape": "blade",
+    "pChord": 0.3,
+    "nFore": -2,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+  },
+  "grid": {
+    "cell": 2,
+    "unit": "m"
+  },
+  "decks": [
+    {
+      "id": 2,
+      "name": "Deck 1"
+    },
+    {
+      "id": 1,
+      "name": "Deck 2"
+    },
+    {
+      "id": 0,
+      "name": "Main deck"
+    },
+    {
+      "id": -1,
+      "name": "Deck 4"
+    },
+    {
+      "id": -2,
+      "name": "Deck 5"
+    },
+    {
+      "id": -3,
+      "name": "Deck 6"
+    },
+    {
+      "id": -4,
+      "name": "Deck 7"
+    },
+    {
+      "id": -5,
+      "name": "Deck 8"
+    },
+    {
+      "id": -6,
+      "name": "Deck 9"
+    },
+    {
+      "id": -7,
+      "name": "Deck 10"
+    },
+    {
+      "id": -8,
+      "name": "Deck 11"
+    }
+  ],
+  "parts": [
+    {
+      "id": "p1",
+      "kind": "station",
+      "deck": 1,
+      "rects": [
+        [
+          22,
+          14,
+          4,
+          3
+        ]
+      ],
+      "label": "Bridge",
+      "meta": {}
+    },
+    {
+      "id": "p2",
+      "kind": "weapon",
+      "deck": 1,
+      "rects": [
+        [
+          23,
+          17,
+          2,
+          2
+        ]
+      ],
+      "label": "Beam array",
+      "meta": {}
+    },
+    {
+      "id": "p3",
+      "kind": "other",
+      "deck": 0,
+      "rects": [
+        [
+          21,
+          14,
+          6,
+          4
+        ]
+      ],
+      "label": "Crew quarters",
+      "meta": {}
+    },
+    {
+      "id": "p4",
+      "kind": "system",
+      "deck": 0,
+      "rects": [
+        [
+          23,
+          11,
+          3,
+          3
+        ]
+      ],
+      "label": "Long-range sensors",
+      "meta": {}
+    },
+    {
+      "id": "p5",
+      "kind": "module",
+      "deck": 0,
+      "rects": [
+        [
+          22,
+          18,
+          4,
+          3
+        ]
+      ],
+      "label": "Science lab",
+      "meta": {}
+    },
+    {
+      "id": "p6",
+      "kind": "other",
+      "deck": -1,
+      "rects": [
+        [
+          22,
+          14,
+          4,
+          3
+        ]
+      ],
+      "label": "Galley",
+      "meta": {}
+    },
+    {
+      "id": "p7",
+      "kind": "weapon",
+      "deck": -1,
+      "rects": [
+        [
+          23,
+          17,
+          3,
+          3
+        ]
+      ],
+      "label": "Torpedo launcher",
+      "meta": {}
+    },
+    {
+      "id": "p8",
+      "kind": "engine",
+      "deck": -6,
+      "rects": [
+        [
+          21,
+          14,
+          6,
+          3
+        ]
+      ],
+      "label": "Main engineering",
+      "meta": {}
+    },
+    {
+      "id": "p9",
+      "kind": "cargo",
+      "deck": -7,
+      "rects": [
+        [
+          21,
+          14,
+          6,
+          3
+        ]
+      ],
+      "label": "Shuttle bay",
+      "meta": {}
+    }
+  ],
+  "openings": [
+    {
+      "s": 0,
+      "x": 31,
+      "y": 0,
+      "d": "s",
+      "t": "airlock"
+    }
+  ],
+  "licence": {
+    "drawing": "CC0-1.0",
+    "kit": "CC0-1.0",
+    "model3d": "CC0-1.0",
+    "attribution": "Example drawing, Agents of the Multiverse"
+  },
+  "provenance": {
+    "app": "starships",
+    "version": "1",
+    "updated": "2026-12-30T12:00:00.000Z"
+  },
+  "model3d": {
+    "generator": "starships/procedural",
+    "version": "1",
+    "params": {
+      "palette": {
+        "hull": "#b8bcc2",
+        "accent": "#3d6f9e",
+        "glow": "#7fe0ff"
+      },
+      "detail": "medium",
+      "greebles": 0.4,
+      "weathering": 0.25,
+      "windows": 0.8,
+      "engine": "ring",
+      "seed": 20261230
+    },
+    "licence": "CC0-1.0"
+  },
+  "renders": [
+    {
+      "view": "3d",
+      "type": "model/gltf-binary",
+      "url": "https://example.org/renders/long-patience.glb",
+      "made": "2026-12-30T12:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "disc-explorer.ship-drawing.json": "8adf9350",
+  "free-courier.ship-drawing.json": "e9cf4b7e",
+  "linked-freighter.ship-drawing.json": "7cd54c2c",
+  "saucer:explorer": "6ee5a0fd",
+  "saucer:heavy-cruiser": "2dd1496c",
+  "saucer:frigate": "34d120a7",
+  "saucer:escort": "2f17c246",
+  "saucer:science-vessel": "979f4930",
+  "saucer:sleeper": "b115ad01",
+  "generic/wedge": "100ffb52",
+  "generic/needle": "b91fe23c",
+  "generic/cruiser": "39b71ade",
+  "generic/hauler": "291d0bca",
+  "generic/lifting-body": "caa6e396",
+  "generic/ring": "4676e8f1"
+}

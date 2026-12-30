@@ -8,9 +8,11 @@ place of a holding; the linked record stays the truth.
 
 - Schema (JSON Schema 2020-12): [`schema/ship-drawing-1.schema.json`](../schema/ship-drawing-1.schema.json),
   served at `https://starships.ofthemultiverse.org/schema/ship-drawing-1.schema.json` (its `$id`).
-- Examples: [`examples/`](../examples/): a free plan of one's own and a plan linked to a sheet.
-- The reference code: `web/geometry.js` (`hull`, `check`, `openingFits`, `normalize`, `relabel`),
-  `web/kits.js` (the kits), `web/render.js` (the pictures).
+- Examples: [`examples/`](../examples/): a free plan of one's own, a plan linked to a sheet, and a
+  disc-and-nacelles ship with its 3D parameters (`model3d`) and a GLB render.
+- The reference code: `web/geometry.js` (`hull`, `deckHull`, `check`, `openingFits`, `normalize`,
+  `relabel`), `web/kits.js` and `web/spaceframe.js` (the kits), `web/render.js` (the pictures),
+  `web/model3d.js` and `web/ship3d.js` (the 3D model).
 - The format, the schema and the examples are CC0 1.0: anyone may read and write it.
 
 A file of this format is usually named `<name>.ship-drawing.json` and served as `application/json`.
@@ -63,17 +65,18 @@ The ship's name, up to 120 characters. Inside a host with a sheet the name comes
 The hull's kit: `{id, version, licence, source?}`.
 
 - `id`: `namespace/name`, lower case letters, digits and hyphens (`generic/wedge`). The editor
-  has six original kits, all CC0: `generic/wedge`, `generic/needle`, `generic/cruiser`,
-  `generic/hauler`, `generic/lifting-body`, `generic/ring`. A reader that does not know a kit
+  has seven original kits, all CC0: `generic/wedge`, `generic/needle`, `generic/cruiser`,
+  `generic/hauler`, `generic/lifting-body`, `generic/ring`, `generic/saucer` (disc and nacelles). A reader that does not know a kit
   falls back to `generic/wedge` (the editor's `normalize` does).
 - `version`: an integer from 1. A kit whose outline changes for the same parameters takes a new
   version.
-- `licence`: the SPDX id of the kit's outline (`CC0-1.0` for the six).
+- `licence`: the SPDX id of the kit's outline (`CC0-1.0` for the seven).
 - `source`: optional, an `http(s)` URL where the kit is published.
 
 ### `params`
-The kit's parameters, an object of numbers, booleans or short strings (the sliders). Each kit says
-which keys it reads, their range, step and default (`web/kits.js`):
+The kit's parameters, an object of numbers, booleans or short strings (the hull card's sliders,
+choices and yes/no boxes). Each kit says which keys it reads, their range, step and default
+(`web/kits.js`):
 
 | kit | parameters (min–max, default) |
 | --- | --- |
@@ -83,9 +86,34 @@ which keys it reads, their range, step and default (`web/kits.js`):
 | `generic/hauler` | `length` 18–56 (28), `beam` 8–24 (12), `pods` 1–4 (2), `cab` 0.1–0.3 (0.18) |
 | `generic/lifting-body` | `length` 16–44 (24), `beam` 8–24 (14), `blunt` 0–1 (0.5) |
 | `generic/ring` | `diameter` 20–60 (30), `ring` 3–10 (5), `hub` 3–12 (6), `spokes` 2–6 (4) |
+| `generic/saucer` | the table below |
 
-Lengths are in grid squares. A reader clamps each value into its range, rounds it to its step and
-takes the default for a missing or broken one.
+Lengths are in grid squares. A reader clamps each number into its range and rounds it to its
+step, keeps a choice only if it is one of the kit's words, takes `true`/`false` (or the strings
+`"true"`/`"false"`) for a yes/no, and takes the default for a missing or broken one.
+
+**`generic/saucer`, disc and nacelles.** A ship of solids: a disc (the primary hull), a neck, a
+secondary hull, 0 to 6 drive nacelles on pylons, and extra modules. Its parameters, by section of
+the hull card (min–max or the words, default; lengths in squares, angles in degrees, shares 0–1):
+
+| section | parameters |
+| --- | --- |
+| Disc (primary hull) | `saucer` yes/no (yes): disc; `sLength` 10–36 (24): diameter; `sWidth` 0.6–1.4 (1): width (100% = round); `sThick` 1–10 (4): thickness at the centre; `sRim` 0.1–1 (0.35): thickness at the rim; `sProfile` `lens` / `dome` / `bowl` / `slab` (`lens`): profile; `sNotch` 0–0.8 (0): notch at the rear; `sNotchW` 0.1–0.9 (0.4): notch width; `sFront` 0–0.4 (0): flat cut at the front; `sBridge` 0–1 (0.5): bridge dome on top; `sEngines` 0–1 (0.5): engine deck at the rear edge |
+| Neck | `neck` 0–12 (5): length (0 = no neck); `neckAngle` -30–75 (35): lean back; `neckChord` 1–10 (4): depth, bow to stern; `neckWidth` 0.5–8 (2): thickness; `neckPos` 0–0.9 (0.35): under the disc: centre to rear |
+| Secondary hull | `hull2` yes/no (yes): secondary hull; `hLength` 8–40 (24): length; `hWidth` 2–14 (5): beam; `hHeight` 2–12 (5): height; `hProfile` `cigar` / `teardrop` / `box` / `wedge` (`cigar`): profile; `hTaper` 0–1 (0.4): taper to the rear; `hJoin` 0–1 (0.3): the neck joins it: front to rear; `dish` 0–1 (0.6): deflector dish at the bow; `dishPos` -1–1 (0): dish height (−1 low, 1 high); `bay` 0–1 (0.5): shuttle bay at the stern |
+| Nacelles | `nacelles` 0–6 (2): number; `nLength` 4–40 (20): length; `nDiam` 0.6–8 (2.4): diameter; `nShape` `cylinder` / `flattened` / `tapered` / `segmented` / `blade` (`cylinder`): shape; `nCap` yes/no (yes): glowing front caps; `nGrille` yes/no (yes): rear grilles; `nStrip` yes/no (yes): glowing strip on the inner side |
+| Pylons and placement | `nMount` `hull2` / `saucer` (`hull2`): pylons start from; `nLevel` `above` / `level` / `below` / `split` (`above`): nacelles sit; `pLen` 0–14 (6): pylon length; `pAngle` 0–90 (30): pylon angle (0 flat, 90 upright); `pSweep` -45–60 (20): pylon sweep back; `pShape` `blade` / `strut` / `twin` / `wing` (`blade`): pylon shape; `pChord` 0.1–0.8 (0.35): pylon depth (share of the nacelle); `nFore` -16–16 (0): nacelles forward or aft; `nSpread` 1–8 (3): spacing, two on a side |
+| Extra modules | `rollbar` yes/no (no): bar between the nacelles; `pod` 0–1 (0): pod on top (size); `wings` 0–1 (0): wings (span); `wSweep` -10–60 (30): wing sweep; `saucer2` 0–1 (0): second disc (size); `s2Pos` 0–1 (0.5): second disc: rear to front |
+| Decks | `deckHeight` 1–3 (1.5): deck height |
+
+The disc's profile: `lens` both faces curved, `dome` a dome on top and a flat-ish bottom, `bowl`
+the other way round, `slab` flat with a rounded rim. The secondary hull's: `cigar`, `teardrop`,
+`box`, `wedge` (low at the stern). With no disc (`saucer: false`) the secondary hull is the whole
+ship; with no secondary hull (`hull2: false`) the pylons start from the disc. Nacelles come in
+pairs (one each side) and an odd one sits on the keel line; `nLevel: split` puts the second pair
+below the first. The editor offers generic archetypes to start from, with names of our own:
+`explorer` (Explorer), `heavy-cruiser` (Heavy cruiser), `frigate` (Frigate), `escort` (Escort), `science-vessel` (Science vessel), `sleeper` (Sleeper ship); a user's presets are their own files (`starships-preset/1`: `{format, kit,
+name, params}`), never part of the format.
 
 ### `grid`
 What a square is: `{cell, unit}`. `cell` is a number above 0 (at most 1000 in the editor), `unit`
@@ -143,18 +171,35 @@ Optional: the parameters of a 3D generator that makes the same ship,
 `{generator, version, params, licence, glb?}`:
 
 - `generator`: the generator's name; `version`: its version (a string);
-- `params`: its own parameters object (any JSON);
+- `params`: its own parameters object;
 - `licence`: the SPDX id of what it makes;
 - `glb`: optional, an `http(s)` URL of a model it made.
 
-The editor keeps it as it is and does not use it.
+**`starships/procedural`** is the editor's own generator (version `"1"`). Its `params` are all
+optional, and the schema checks them (`$defs/procedural`):
+
+| key | value | default |
+| --- | --- | --- |
+| `palette` | `{hull, accent, glow, window}`, each `#rrggbb` | `#a9b0b8`, `#b4553c`, `#6fd6ff`, `#ffd48a` |
+| `detail` | `low`, `medium`, `high` (segments, texture size, small details) | `medium` |
+| `greebles` | 0–1, how many small surface details | 0.5 |
+| `weathering` | 0–1, wear and grime on the textures | 0.35 |
+| `windows` | 0–1, the share of lit windows | 0.7 |
+| `engine` | `bell`, `ring`, `slot`: the nozzles' style | `bell` |
+| `deckHeight` | 0.75–3 squares, a deck's height (kits of outlines; a kit of solids has its own `deckHeight` in `params`) | 1.5 |
+| `seed` | an integer 0–4294967295: the small details | from the drawing's `id` |
+
+The editor writes only what differs from the defaults, and `normalize` drops what is not in the
+table, clamps the numbers and drops a colour that is not `#rrggbb`. Another generator's
+`model3d` is kept as it is.
 
 ### `renders`
 Optional: pictures made from the drawing, **by URL only, never inline**:
 `[{view, type, url, deck?, made?}]`, at most 8 in the editor.
 
 - `view`: `top` (a deck plan), `side` or `3d`.
-- `type`: `image/svg+xml`, `image/png` or `image/webp`.
+- `type`: `image/svg+xml`, `image/png` or `image/webp`; for a `3d` view also `model/gltf-binary`
+  (a GLB made from the drawing).
 - `url`: an `http(s)` URL, or a path from the host's root (`/api/renders/…`). `data:` and
   `javascript:` addresses are dropped by `normalize`.
 - `deck`: for a top view of one deck, its `id`.
@@ -199,6 +244,27 @@ The hull is not stored: a reader draws it from `kit.id` and `params`, as `web/ge
 
 So the same `kit` and `params` always give the same squares, and a part's `rects` mean the same
 thing everywhere. A reader without the kit can still draw the parts on a plain grid of `w × h`.
+
+**A kit of solids** (`generic/saucer`, `web/spaceframe.js`) works the same way for the box, with
+two differences:
+
+- the hull's squares (and the box) are those whose centre is **under or over a solid** seen from
+  above (the solids' footprint, `kit.footprintField`);
+- **each deck has its own squares**: the slice of the solids at the deck's height, `id ×
+  deckHeight` squares above the disc's rim plane (deck 0 slices the disc through its rim; `1` is
+  one deck height higher, `-1` one lower; with no disc, deck 0 slices the secondary hull's axis).
+  A square belongs to deck `d` when its centre is inside a solid at that height
+  (`kit.sectionField`, `deckHull(d, deck)` in `web/geometry.js`). Parts and openings fit their
+  own deck's squares; a deck above or below the ship has none.
+
+## The 3D model
+
+The 3D model is never stored: it is made again from the drawing (`web/ship3d.js`). Its units
+are metres: a square is `grid.cell` metres (`unit: "m"`), `grid.cell × 0.3048` (`"ft"`), or
+1.5 m (`"square"`). For a kit of outlines each deck is a slab of `model3d.params.deckHeight`
+squares, stacked in the order of their ids (deck 0 on top of -1…); for a kit of solids the decks
+are the slices above. A GLB from the editor faces glTF's front (the bow towards +Z, up +Y),
+centred on its box.
 
 ## Links: the sheet is the truth
 
