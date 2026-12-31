@@ -1,0 +1,6 @@
+{
+  "$comment": "Signing in with an AOTM account (account.js): the identity provider and AOTM's application (device sign-in, no redirect URI), and the presets service an account may have presets on. The ID token goes only to these two.",
+  "issuer": "https://auth.fantasymaps.org",
+  "clientId": "336784454796257311",
+  "presets": "https://starships-presets.fantasymaps.org"
+}

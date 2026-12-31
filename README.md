@@ -53,6 +53,8 @@ web/                  the site, plain ES modules, no build step
   embed.html          the editor for an iframe (redirects to index.html?embed=1, keeping the query)
   404.html            the not-found page (inline styles, works at any depth)
   hosts.json          the origins allowed to embed the editor
+  account.js          signing in with an AOTM account, an account's own presets (standalone)
+  account.json        where the identity provider and the presets service are
   app.js              the page: state, drawing, pointer and keys, files, the host
   geometry.js         the hull, what fits where, openings, normalize, relabel (pure)
   kits.js             the ten hull kits (CC0)
@@ -130,6 +132,17 @@ may not keep it.
 
 Save JSON writes `<name>.ship-drawing.json` (ship-drawing/1); Export SVG the whole plan (every
 deck, the legend, the scale); Export PNG the same picture, 1600 px wide.
+
+**Sign in with AOTM** (the footer; `web/account.js`, standalone only): an AOTM account signs in with
+a short code confirmed on any device (OAuth 2.0 device authorization grant against AOTM's
+identity provider, with AOTM's own application: no redirect URI). Some accounts have presets of
+their own on a presets service: they then get a **My presets** picker in the bar, and a chosen one
+loads into the plan the way a host's `ship-drawing:load` does (one change, Undo takes it back).
+For every other account, and signed out, nothing of it shows. Where the identity provider and the
+service are is `web/account.json` (`{issuer, clientId, presets}`; without it, no sign-in); the ID
+token goes only to those two, and is kept in this browser's storage (`starships:account`).
+Smoke with a fake identity provider and a fake service:
+`node scripts/smoke-presets.mjs` (in the Playwright image, as below).
 
 ## The 3D model
 

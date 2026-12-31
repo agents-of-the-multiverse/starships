@@ -1389,6 +1389,9 @@ if (EMBED) {
   });
 } else {
   standalone();
+  // signing in with an AOTM account, and the account's own presets when it has some (account.js):
+  // they load through the host's path, ship-drawing:load
+  import('./account.js').then((m) => m.mount({ load: loadFromHost, status, lang: () => st.lang })).catch(() => {});
 }
 
 // for the walk-through tests (scripted checks only read it)
