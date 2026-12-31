@@ -14,6 +14,7 @@ import { KITS, KIT_IDS, KITS_REVISION } from '../web/kits.js';
 import { frame, section, primSd, primTop, primBounds, skin, bounds3, saucerFoot, CHOICES } from '../web/spaceframe.js';
 import { buildShip, geometryHash, forExport } from '../web/ship3d.js';
 import { Box3, Vector3 } from '../web/three.bundle.js';
+import { denied } from './denylist.mjs';
 
 const require = createRequire(import.meta.url);
 const Ajv2020 = require('ajv/dist/2020.js');
@@ -341,6 +342,6 @@ test('docs/FORMAT.md names every kit and every parameter', () => {
 
 test('the new words stay generic: no franchise names anywhere in the kits or the spaceframe', () => {
   const words = JSON.stringify(Object.values(KITS).map((k) => [k.label, k.about, k.groups, k.params, k.presets]));
-  assert.doesNotMatch(words + read('../web/spaceframe.js') + read('../docs/FORMAT.md'), /enterprise|starfleet|federation|klingon|romulan|vulcan|borg|trek|falcon|imperial|serenity|firefly|nostromo|sulaco|narcissus|rocinante|donnager|canterbury|nauvoo|behemoth|tachi|expanse|alien\b|defiant|intrepid|galaxy class|nebula|miranda|excelsior|odyssey|sovereign|akira|lcars/i);
+  assert.deepEqual(denied(words + read('../web/spaceframe.js') + read('../docs/FORMAT.md'), 'kits2'), []);
   assert.equal(primTop({ t: 'box', c: [0, 0, 0], half: [1, 1, 1], bb: [-1, 1, -1, 1, -1, 1] }, 0, 0) < 0, true);
 });

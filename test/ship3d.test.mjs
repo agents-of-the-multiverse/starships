@@ -12,6 +12,7 @@ import { procParams, model3dBlock, modelParams, seedOf, metresPerSquare, GENERAT
 import { buildShip, geometryHash, forExport } from '../web/ship3d.js';
 import { Box3, Vector3 } from '../web/three.bundle.js';
 import { STRINGS } from '../web/i18n.js';
+import { denied } from './denylist.mjs';
 
 const require = createRequire(import.meta.url);
 const Ajv2020 = require('ajv/dist/2020.js');
@@ -29,7 +30,6 @@ const saucer = (preset = 'explorer', extra = {}) => {
   d.decks = G.suggestDecks(d).map((id) => ({ id, name: 'D' + id }));
   return d;
 };
-const FRANCHISE = /enterprise|starfleet|federation|klingon|romulan|vulcan|borg|trek|wars|falcon|imperial|serenity|firefly|nostromo|ncc|uss\b|warp|lcars|galaxy|constitution|excelsior|odyssey|grissom|botany|sovereign|intrepid|miranda|defiant|ambassador|akira|nebula|oberth|delta|paramount/i;
 
 // ---------------------------------------------------------------- the kit of solids
 
@@ -92,10 +92,10 @@ test('the archetypes and the kits have generic names of our own (no franchise na
   for (const id of KIT_IDS) {
     const k = KITS[id];
     const words = JSON.stringify([id, k.label, k.about, k.groups, k.params.map((p) => [p.key, p.label, p.options]), (k.presets || []).map((p) => [p.id, p.label])]);
-    assert.doesNotMatch(words, FRANCHISE, id);
+    assert.deepEqual(denied(words, 'ship3d'), [], id);
   }
-  assert.doesNotMatch(JSON.stringify(STRINGS), FRANCHISE);
-  for (const f of ['spaceframe.js', 'ship3d.js', 'ship3d-ui.js', 'ship3d-view.js', 'ship3d-maplibre.js', 'model3d.js', 'map-demo.html']) assert.doesNotMatch(read('../web/' + f), /\bwarp\b|lcars|ncc-?\d|starfleet|enterprise/i, f);
+  assert.deepEqual(denied(JSON.stringify(STRINGS), 'ship3d'), []);
+  for (const f of ['spaceframe.js', 'ship3d.js', 'ship3d-ui.js', 'ship3d-view.js', 'ship3d-maplibre.js', 'model3d.js', 'map-demo.html']) assert.deepEqual(denied(read('../web/' + f), 'code'), [], f);
 });
 
 // ---------------------------------------------------------------- model3d in the format
