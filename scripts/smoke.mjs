@@ -51,6 +51,8 @@ window.addEventListener('message', (ev) => {
   if (ev.data.type === 'ship-drawing:ready') f.contentWindow.postMessage({ type: 'ship-drawing:open', version: 1, lang: 'en', theme: 'dark',
     sheet: { kind: 'coriolis2e/ship', name: 'Kite', data: { name: 'Kite', system: { modules: { m1: { name: 'Cargo hold', energy: '0' } }, weapons: { w1: { name: 'Twin cannon' } } } } } }, '*');
   if (ev.data.type === 'ship-drawing:save') { window.saved = ev.data; f.contentWindow.postMessage({ type: 'ship-drawing:saved' }, '*'); }
+  if (ev.data.type === 'ship-drawing:loaded') (window.loaded = window.loaded || []).push(ev.data);
+  if (ev.data.type === 'ship-drawing:ready') window.ready = ev.data;
 });
 </script>`;
 const servers = [
@@ -225,6 +227,23 @@ try {
   check('D: Save sends a valid drawing, the SVG and the PNG', saved.ok && valid(saved.drawing) && saved.svg && saved.png === 'data:image/png;base64,' && saved.drawing.parts[0].link.field === 'system.modules.m1', JSON.stringify(saved.drawing.parts.map((x) => x.label)));
   await f.waitForFunction(() => document.getElementById('status').textContent.includes('Saved'));
   check('D: …and says Saved when the host answers', true);
+  // v1.2: the host loads a preset (a hull of its own) and then a whole drawing into the open plan
+  check('D: ready says v1.2 with load', await h.evaluate(() => window.ready?.minor === 2 && window.ready.features.includes('load')));
+  const preset = { format: 'starships-preset/1', kit: 'generic/saucer', name: 'Test hull', params: { sLength: 18, nacelles: 3, nShape: 'blade' }, grid: { cell: 5, unit: 'm' }, model3d: { generator: 'starships/procedural', version: '1', params: { palette: { hull: '#335577' } }, licence: 'CC0-1.0' } };
+  await h.evaluate((pr) => document.getElementById('f').contentWindow.postMessage({ type: 'ship-drawing:load', version: 1, preset: pr }, '*'), preset);
+  await h.waitForFunction(() => (window.loaded || []).length === 1);
+  const afterPreset = await f.evaluate(() => { const d = window.__starships.st.d; return { kit: d.kit.id, n: d.params.nacelles, s: d.params.sLength, cell: d.grid.cell, hull: d.model3d?.params?.palette?.hull, name: d.name, status: document.getElementById('status').textContent }; });
+  check('D: load with a preset changes the hull, the grid and the colours, keeps the name', (await h.evaluate(() => window.loaded[0].ok)) && afterPreset.kit === 'generic/saucer' && afterPreset.n === 3 && afterPreset.s === 18 && afterPreset.cell === 5 && afterPreset.hull === '#335577' && afterPreset.name === 'Kite' && afterPreset.status.includes('Test hull'), JSON.stringify(afterPreset));
+  await f.click('#undo');
+  check('D: Undo takes the preset back', await f.evaluate(() => window.__starships.st.d.kit.id !== 'generic/saucer'));
+  const drawing = { format: 'ship-drawing/1', id: 'sd-load-test', name: 'Loaded', kit: { id: 'generic/needle', version: 1, licence: 'CC0-1.0' }, params: { length: 30, beam: 6 }, grid: { cell: 3, unit: 'm' }, decks: [{ id: 1, name: 'Upper' }, { id: 0, name: 'Lower' }], parts: [{ id: 'p1', kind: 'engine', deck: 0, rects: [[1, 2, 2, 3]], label: 'Drive' }], openings: [], licence: { drawing: 'CC-BY-4.0', kit: 'CC0-1.0' } };
+  await h.evaluate((dr) => document.getElementById('f').contentWindow.postMessage({ type: 'ship-drawing:load', version: 1, drawing: dr, name: 'Needle test' }, '*'), drawing);
+  await h.waitForFunction(() => (window.loaded || []).length === 2);
+  const afterDrawing = await f.evaluate(() => { const d = window.__starships.st.d; return { kit: d.kit.id, decks: d.decks.length, parts: d.parts.map((x) => x.label), name: d.name, id: d.id, cell: d.grid.cell }; });
+  check('D: load with a drawing replaces hull, decks and parts, keeps the name and id', (await h.evaluate(() => window.loaded[1].ok)) && afterDrawing.kit === 'generic/needle' && afterDrawing.decks === 2 && afterDrawing.parts.join() === 'Drive' && afterDrawing.name === 'Kite' && afterDrawing.id !== 'sd-load-test' && afterDrawing.cell === 3, JSON.stringify(afterDrawing));
+  await h.evaluate(() => document.getElementById('f').contentWindow.postMessage({ type: 'ship-drawing:load', version: 1, preset: { format: 'nope' } }, '*'));
+  await h.waitForFunction(() => (window.loaded || []).length === 3);
+  check('D: a load that is not a preset is refused, the plan unchanged', (await h.evaluate(() => window.loaded[2].error === 'not a preset')) && await f.evaluate(() => window.__starships.st.d.kit.id === 'generic/needle'));
   await h.context().close();
 
   // ------------------------------------------------ E. hosts that are not allowed

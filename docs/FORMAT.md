@@ -118,7 +118,8 @@ ship; with no secondary hull (`hull2: false`) the pylons start from the disc. Na
 pairs (one each side) and an odd one sits on the keel line; `nLevel: split` puts the second pair
 below the first. The editor offers generic archetypes to start from, with names of our own:
 `explorer` (Explorer), `heavy-cruiser` (Heavy cruiser), `frigate` (Frigate), `escort` (Escort), `science-vessel` (Science vessel), `sleeper` (Sleeper ship); a user's presets are their own files (`starships-preset/1`: `{format, kit,
-name, params}`), never part of the format.
+name, params}`, and optionally `grid` and `model3d` as in a drawing), never part of the format; any
+kit's preset opens (Open a preset file, or a host's `ship-drawing:load`).
 
 ### `grid`
 What a square is: `{cell, unit}`. `cell` is a number above 0 (at most 1000 in the editor), `unit`

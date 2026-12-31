@@ -177,7 +177,7 @@ and the size comes from the drawing's grid (a square of 2 m, 5 ft…; a plain sq
 1.5 m). `/map-demo.html` shows a few ships over a harbour on OpenFreeMap's open tiles (no key),
 one of them loaded from a GLB, and a flat marker.
 
-## Embedding: the postMessage contract, version 1 (1.1)
+## Embedding: the postMessage contract, version 1 (1.2)
 
 Put the editor in an iframe and talk to it with `postMessage`. Messages are plain objects with a
 `type`. The contract is the same one AOTM uses (it was AOTM's shipyard).
@@ -223,6 +223,25 @@ editor → host  {type: 'ship-drawing:rendered3d', version: 1, minor: 1, id, met
 - After `save`, the editor waits for `saved` (it says so, and the plan is no longer dirty) or
   `error` (it shows the message).
 - `readOnly: true` shows the plan to look at: no Save, nothing to change.
+
+Version **1.2** adds one more optional request, backward compatible (`ready` says `minor: 2,
+features: ['render3d', 'load']`): the host loads a hull or a whole plan into the open plan.
+
+```
+host → editor  {type: 'ship-drawing:load', version: 1, preset?, drawing?, name?}
+editor → host  {type: 'ship-drawing:loaded', version: 1, minor: 2, ok: true}
+             | {type: 'ship-drawing:loaded', version: 1, minor: 2, error}
+```
+
+- `preset`, a `starships-preset/1` (`{format, kit, name, params, grid?, model3d?}`, the files
+  "Save as my preset" writes): its kit and parameters become the open plan's hull, as
+  **Open a preset file** does, and its `grid` (the ship's real size) and `model3d` (its colours)
+  when it has them. Parts that no longer fit are taken off.
+- `drawing`, a ship-drawing/1: its hull, grid, decks, parts, openings and `model3d` replace the
+  open plan's; the plan keeps its own name, id and sheet (linked parts are relabelled from it).
+- Either is **one change**: Undo takes it back, and the plan is unsaved (dirty) until the host
+  saves it. `name` is what the status line says was loaded. Refused (`error`) before `open`, in a
+  read-only plan, or when `preset` is not a preset (`'not a preset'`).
 
 The editor sends **Save** and **Close** only in an iframe; standalone, those buttons are hidden.
 

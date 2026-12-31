@@ -186,7 +186,7 @@ p = await open(DESK);
 await p.goto(`http://127.0.0.1:${PH}/host.html`);
 await p.waitForFunction(() => window.rendered, null, { timeout: 120000 }).catch(() => null);
 const r = await p.evaluate(() => ({ ready: window.ready, rendered: window.rendered }));
-check('ready says v1.1 with render3d', r.ready?.minor === 1 && r.ready?.features?.includes('render3d'), JSON.stringify(r.ready));
+check('ready says v1.1 with render3d', r.ready?.minor >= 1 && r.ready?.features?.includes('render3d'), JSON.stringify(r.ready));
 check('render3d answers a GLB, a PNG and a sprite', r.rendered?.id === 'q1' && r.rendered.glb > 10000 && r.rendered.png.startsWith('data:image/png') && r.rendered.sprite?.w > 0, JSON.stringify(r.rendered));
 await p.context().close();
 
