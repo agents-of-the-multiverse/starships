@@ -159,14 +159,17 @@ if (validator) {
   writeFileSync(join(SHOTS, 'export.glb.report.json'), JSON.stringify(rep, null, 2));
   check('the Khronos glTF validator finds no errors', rep.issues.numErrors === 0, `${rep.issues.numErrors} errors, ${rep.issues.numWarnings} warnings`);
 } else console.log('(gltf-validator not installed: skipped)');
-// the newer parts and kits: each archetype, a ship with every part, a tail-sitter, the three
-// newer outline kits, as GLBs (exportGLB in the page), each valid, standing on its keel
+// the newer parts and kits: each archetype, a ship with every part, a tail-sitter, the kits'
+// revision 3 parts, the three newer outline kits, as GLBs (exportGLB in the page), each valid, standing on its keel
 const newer = await p.evaluate(async () => {
   const G = await import('./geometry.js'), { KITS } = await import('./kits.js'), { buildShip, exportGLB } = await import('./ship3d.js');
   const make = (kitId, params, name) => { const d = { ...G.newDrawing({ kitId, name }), id: 'sd-smoke-' + name, params: G.paramsFor(kitId, params) }; d.decks = KITS[kitId].sections ? (G.suggestDecks(d) || [0]).map((id) => ({ id, name: 'D' + id })) : [0, 1, 2, 3].map((id) => ({ id, name: 'D' + id })); return d; };
   const S = KITS['generic/saucer'], arche = (id, extra = {}) => make('generic/saucer', { ...S.presets.find((x) => x.id === id).params, ...extra }, id);
   const list = ['arrowhead', 'torch-ship', 'long-hauler', 'ring-ship', 'ore-tug', 'refinery'].map((id) => arche(id));
   list.push(arche('explorer', { sBow: 0.7, sBowLen: 1.5, arch: 0.7, pod: 0.6, podShape: 'wedge', podW: 2, podFrame: 0, fins: 0.6, finDir: 'cross', sponsons: 0.6, drives: 7, block: 0.7, blockOff: 0.4, spine: 20, modules: 6, modAround: 3, rings: 2, spires: 10, spKind: 'lattice', spDir: 'both', towers: 3, clutter: 0.8, nEmbed: 0.6 }));
+  // the kits' revision 3: a wide swept arch on the pylons with a pod of its own size, pylons placed and tapered, angular nacelles
+  list.push(make('generic/saucer', { ...S.presets.find((x) => x.id === 'explorer').params, kitsRevision: 3, arch: 1, archSpan: 1, archSweep: 30, archFoot: 'pylons', pod: 0.6, podShape: 'box', podLength: 10, podWidth: 14, podHeight: 2.5, pAt: 0.7, pRoot: 0.3, pTaper: 0.5, nSection: 'trapezoid', nTop: 0.6, nBevel: 0.2 }, 'kits3'));
+  list.push(make('generic/saucer', { ...S.presets.find((x) => x.id === 'escort').params, kitsRevision: 3, nSection: 'slab', nBevel: 0.1, pTaper: 0.6 }, 'kits3-slab'));
   for (const k of ['generic/dart', 'generic/tower', 'generic/platform']) list.push(make(k, { fins: 0.6, notch: 0.2, core: 2, spireKind: 'lattice' }, k.split('/')[1]));
   const out = [];
   for (const d of list) {
@@ -189,7 +192,7 @@ for (const g of newer) {
   if (rep.issues.numErrors) bad++;
   notes.push(`${g.name}: ${rep.issues.numErrors} errors, ${rep.issues.numWarnings} warnings, ${g.tris} triangles`);
 }
-check('the newer parts and kits: every GLB is valid (glTF validator, 0 errors)', newer.length >= 10 && !bad, notes.join('; '));
+check('the newer parts and kits: every GLB is valid (glTF validator, 0 errors)', newer.length >= 12 && !bad, notes.join('; '));
 const [dl2] = await Promise.all([p.waitForEvent('download', { timeout: 60000 }), p.click('#v3d-sprite')]);
 await dl2.saveAs(join(SHOTS, 'export-top.png'));
 check('Export map marker gives a PNG', readFileSync(join(SHOTS, 'export-top.png')).readUInt32BE(0) === 0x89504e47);

@@ -31,7 +31,7 @@
     },
     "requires": {
       "type": "object",
-      "description": "What an editor needs to make this hull as meant: `kitsRevision` the kits' revision (kits.js KITS_REVISION; 2 for the newer parts), `starships` a version or commit, for people.",
+      "description": "What an editor needs to make this hull as meant: `kitsRevision` the kits' revision (kits.js KITS_REVISION; 2 for the newer parts, 3 for the wide arch, the pod's own size, the pylons' attach points and angular nacelles; a preset whose params have no `kitsRevision` is read at this one), `starships` a version or commit, for people.",
       "properties": {
         "kitsRevision": { "type": "integer", "minimum": 1 },
         "starships": { "type": "string", "maxLength": 80 }

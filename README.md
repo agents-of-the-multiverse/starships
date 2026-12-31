@@ -13,7 +13,9 @@ Live at **https://starships.ofthemultiverse.org/**.
   body, station ring, pointed dart, tail-sitter tower, platform with spires, and **disc and
   nacelles**: a parametric family of solids with a disc (round, oval, pointed or a teardrop), a
   neck, a secondary hull (cigar, teardrop, box, wedge, ogive, arrowhead, industrial block), 0 to 6
-  nacelles on pylons or faired into the hull, and parts to add: an arch, a pod on a frame, fins,
+  nacelles (round or angular slabs) on pylons that meet them where you say, or faired into the
+  hull, and parts to add: an arch (over the disc, or wide and swept down to the pylons), a pod of
+  any size on a frame, fins,
   sponsons, drive bells, an engine block, a spine with modules, rings and drums, spires and
   lattice towers, superstructure towers and clutter; level, or standing on its tail with its
   decks across the thrust. Each deck is a slice of the ship, with generic archetypes and presets

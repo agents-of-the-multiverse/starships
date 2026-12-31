@@ -47,7 +47,7 @@ function insideBox(q) {
 
 // ---------------------------------------------------------------- old parameters, the same ships
 
-test('regression: old parameters make the same hull, the same decks and the same 3D model as before kits-2', () => {
+test('regression: old parameters make the same hull, the same decks and the same 3D model as before kits-2 and before kits-3', () => {
   const fx = JSON.parse(read('./regression.fixture.json'));
   assert.ok(fx.drawings.length >= 80);
   for (const r of fx.drawings) {
