@@ -9,10 +9,15 @@ back.
 
 Live at **https://starships.ofthemultiverse.org/**.
 
-- Seven original hull kits (wedge freighter, needle courier, long cruiser, brick hauler, lifting
-  body, station ring, and **disc and nacelles**: a parametric family with a disc, a neck, a
-  secondary hull, 0 to 6 nacelles on pylons and extra modules, each deck a slice of the ship at
-  its height, with generic archetypes and presets of your own), CC0.
+- Ten original hull kits (wedge freighter, needle courier, long cruiser, brick hauler, lifting
+  body, station ring, pointed dart, tail-sitter tower, platform with spires, and **disc and
+  nacelles**: a parametric family of solids with a disc (round, oval, pointed or a teardrop), a
+  neck, a secondary hull (cigar, teardrop, box, wedge, ogive, arrowhead, industrial block), 0 to 6
+  nacelles on pylons or faired into the hull, and parts to add: an arch, a pod on a frame, fins,
+  sponsons, drive bells, an engine block, a spine with modules, rings and drums, spires and
+  lattice towers, superstructure towers and clutter; level, or standing on its tail with its
+  decks across the thrust. Each deck is a slice of the ship, with generic archetypes and presets
+  of your own), CC0.
 - **A 3D model of every plan** (the 3D tab): made from the drawing itself (the hull, the decks,
   the parts, the doors) with procedural textures drawn in code, a palette and details of your
   own; export it as **GLB**, as a picture, or as a top-view **map marker**. Loaded only when the
@@ -48,8 +53,8 @@ web/                  the site, plain ES modules, no build step
   hosts.json          the origins allowed to embed the editor
   app.js              the page: state, drawing, pointer and keys, files, the host
   geometry.js         the hull, what fits where, openings, normalize, relabel (pure)
-  kits.js             the seven hull kits (CC0)
-  spaceframe.js       the disc-and-nacelles kit's solids: slices, the view from above (pure)
+  kits.js             the ten hull kits (CC0)
+  spaceframe.js       the disc-and-nacelles kit's solids and parts: slices, the view from above, the tail-sitter (pure)
   model3d.js          the 3D model's own parameters (palette, detail…), safe and complete (pure)
   ship3d.js           the 3D model of a drawing (three.js), GLB export and import
   ship3d-view.js      the orbit view, a picture, the top view for map markers
@@ -65,14 +70,17 @@ web/                  the site, plain ES modules, no build step
   hosts.js            who may embed the editor (pure)
   i18n.js             English and Italian words
   shipyard.css        the styles, light and dark
-schema/               ship-drawing-1.schema.json (JSON Schema 2020-12)
+schema/               ship-drawing-1.schema.json, starships-preset-1.schema.json (JSON Schema 2020-12)
 docs/FORMAT.md        the ship-drawing/1 format: every field, links, renders, licences
 examples/             example drawings (free, linked to a sheet, a disc-and-nacelles ship with model3d)
-test/                 node --test: geometry, adapters, schema, hosts, the 3D model (ship3d.golden.json)
+test/                 node --test: geometry, adapters, schema, hosts, the 3D model (ship3d.golden.json),
+                      the newer kit parts and the triangle budget (kits2.test.mjs), old parameters
+                      against the code before them (regression.fixture.json)
 scripts/build.sh      copies the site into _site/ (what GitHub Pages publishes)
 scripts/smoke.mjs     a headless walk of the standalone page (Playwright)
 scripts/smoke3d.mjs   a headless walk of the 3D tab, the GLB, render3d and the map demo (WebGL by SwiftShader)
 scripts/vendor-three.sh  rebuilds the three.js files from npm (pinned)
+scripts/regression-fixture.mjs  records what a checkout makes of random parameters (test/regression.fixture.json)
 ```
 
 ## Run it
@@ -132,6 +140,14 @@ each deck, small surface details, navigation lights, and the kit's own features 
 spine, the cruiser's tower, the hauler's containers, the lifting body's wings, the station's spire).
 The same drawing always gives the same model: the small details are seeded by the drawing's id
 (or `model3d.params.seed`, which "New random details" changes).
+
+A **tail-sitter** (the disc-and-nacelles kit with Orientation: tail-sitter, or the tail-sitter
+tower kit) stands on its drive: its decks are round floors across the thrust, and its model, its
+GLB and its map marker stand on the stern (the lowest point, the drive bells' rim, at y = 0; the bow
+up).
+
+The phone's low detail keeps every archetype, and a ship with every part at its largest, under
+60 000 triangles (the desk's medium under 150 000; `test/kits2.test.mjs` checks it).
 
 The colours (hull, trim, engine glow, windows), the detail level, the small details, the wear,
 the lit windows and the nozzles' style are kept in the drawing as `model3d`
@@ -381,7 +397,7 @@ gzipped) and are fetched only when the 3D tab opens or a GLB is exported.
 ## Licences and credits
 
 - Code: **MIT** ([LICENSE](LICENSE)), © Agents of the Multiverse.
-- Hull kits and their outlines, the format, the schema and the examples: **CC0 1.0**
+- Hull kits and their outlines, the format, the schemas and the examples: **CC0 1.0**
   ([KITS-LICENSE](KITS-LICENSE)). The kits are original shapes, drawn for this project.
 - The 3D generator, its parameters, its shapes and its textures are original work of this project
   (MIT code; the textures are drawn by the code, no picture files). The disc-and-nacelles kit is

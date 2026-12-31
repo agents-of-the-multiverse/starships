@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://starships.ofthemultiverse.org/schema/starships-preset-1.schema.json",
+  "title": "starships-preset/1",
+  "description": "A hull preset for the Starships editor: a kit and its parameters (and optionally the ship's real size and its 3D colours), the file \"Save as my preset\" writes and \"Open a preset file\" or a host's ship-drawing:load reads. Only the hull: no decks or parts (a whole plan is a ship-drawing/1). docs/FORMAT.md describes the kits' parameters.",
+  "type": "object",
+  "required": ["format", "kit", "name", "params"],
+  "properties": {
+    "format": { "const": "starships-preset/1" },
+    "id": { "type": "string", "maxLength": 64 },
+    "kit": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$", "description": "The kit's id, e.g. generic/saucer." },
+    "name": { "type": "string", "maxLength": 120 },
+    "params": { "type": "object", "description": "The kit's parameters: a reader clamps each to the kit's range and drops the keys the kit does not have.", "additionalProperties": { "type": ["number", "boolean", "string"] } },
+    "grid": {
+      "type": "object",
+      "required": ["cell", "unit"],
+      "properties": { "cell": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "enum": ["square", "m", "ft"] } },
+      "additionalProperties": false
+    },
+    "model3d": {
+      "type": "object",
+      "required": ["generator", "version", "params", "licence"],
+      "properties": {
+        "generator": { "type": "string" },
+        "version": { "type": "string" },
+        "params": { "type": "object" },
+        "licence": { "type": "string" },
+        "glb": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "object",
+      "description": "What an editor needs to make this hull as meant: `kitsRevision` the kits' revision (kits.js KITS_REVISION; 2 for the newer parts), `starships` a version or commit, for people.",
+      "properties": {
+        "kitsRevision": { "type": "integer", "minimum": 1 },
+        "starships": { "type": "string", "maxLength": 80 }
+      },
+      "additionalProperties": false
+    },
+    "licence": { "type": "string", "description": "The SPDX id (or a LicenseRef) of the preset." }
+  },
+  "additionalProperties": false
+}

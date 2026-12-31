@@ -65,12 +65,14 @@ The ship's name, up to 120 characters. Inside a host with a sheet the name comes
 The hull's kit: `{id, version, licence, source?}`.
 
 - `id`: `namespace/name`, lower case letters, digits and hyphens (`generic/wedge`). The editor
-  has seven original kits, all CC0: `generic/wedge`, `generic/needle`, `generic/cruiser`,
-  `generic/hauler`, `generic/lifting-body`, `generic/ring`, `generic/saucer` (disc and nacelles). A reader that does not know a kit
+  has ten original kits, all CC0: `generic/wedge`, `generic/needle`, `generic/cruiser`,
+  `generic/hauler`, `generic/lifting-body`, `generic/ring`, `generic/dart` (pointed dart),
+  `generic/tower` (tail-sitter tower), `generic/platform` (platform with spires) and
+  `generic/saucer` (disc and nacelles, a kit of solids). A reader that does not know a kit
   falls back to `generic/wedge` (the editor's `normalize` does).
 - `version`: an integer from 1. A kit whose outline changes for the same parameters takes a new
   version.
-- `licence`: the SPDX id of the kit's outline (`CC0-1.0` for the seven).
+- `licence`: the SPDX id of the kit's outline (`CC0-1.0` for the ten).
 - `source`: optional, an `http(s)` URL where the kit is published.
 
 ### `params`
@@ -86,6 +88,9 @@ choices and yes/no boxes). Each kit says which keys it reads, their range, step 
 | `generic/hauler` | `length` 18–56 (28), `beam` 8–24 (12), `pods` 1–4 (2), `cab` 0.1–0.3 (0.18) |
 | `generic/lifting-body` | `length` 16–44 (24), `beam` 8–24 (14), `blunt` 0–1 (0.5) |
 | `generic/ring` | `diameter` 20–60 (30), `ring` 3–10 (5), `hub` 3–12 (6), `spokes` 2–6 (4) |
+| `generic/dart` | `length` 12–60 (28), `beam` 4–30 (12), `bow` 0.15–0.85 (0.45): the bow's share of the length, `point` 0–1 (0.7): 0 a round nose, 1 straight sides, `stern` 0.3–1 (0.85): the stern's width, `notch` 0–0.4 (0): a V notch between the stern's corners |
+| `generic/tower` | `diameter` 10–40 (12), `aspect` 0.6–1 (1): the width (1 round, less oval), `sides` 0–12 (0): 0 round, 3 to 12 a polygon, `core` 0–8 (0): a central shaft (a hole in every deck), `nose` 0–1 (0.6), `drive` 0–1 (0.6), `fins` 0–1 (0): the nose cone, the drive bell and landing fins of the 3D model |
+| `generic/platform` | `length` 16–60 (36), `beam` 10–60 (28), `chamfer` 0–0.45 (0.2): the corners cut, `spires` 0–24 (9), `spireLen` 2–60 (18), `spireKind` `spire` / `lattice` (`spire`), `towers` 0–6 (2): spires hanging beneath and towers on top in the 3D model |
 | `generic/saucer` | the table below |
 | every kit | `deckHeight` 0.75–3 (1.5): a deck's height in squares |
 
@@ -97,29 +102,59 @@ Lengths are in grid squares. A reader clamps each number into its range and roun
 step, keeps a choice only if it is one of the kit's words, takes `true`/`false` (or the strings
 `"true"`/`"false"`) for a yes/no, and takes the default for a missing or broken one.
 
+The three newer outline kits: **`generic/dart`**, a pointed hull (an ogive bow, or straight
+sides; a stern notch between two tails); **`generic/tower`**, a tail-sitter: a ship standing on
+its drive, every deck the same round, oval or many-sided floor across the thrust, stacked from the
+drive up to the nose (the 3D model adds the nose cone over the top deck, the drive bell under the
+lowest and landing fins); **`generic/platform`**, a broad platform with its corners cut, the 3D
+model hanging spires or lattice towers beneath it and setting towers on top (a refinery, a dock).
+
 **`generic/saucer`, disc and nacelles.** A ship of solids: a disc (the primary hull), a neck, a
-secondary hull, 0 to 6 drive nacelles on pylons, and extra modules. Its parameters, by section of
-the hull card (min–max or the words, default; lengths in squares, angles in degrees, shares 0–1):
+secondary hull, 0 to 6 drive nacelles on pylons, extra modules, and (since the kits' revision 2)
+an arch, a pod on a frame, fins, sponsons, drive bells, an engine block, a spine with modules,
+rings and drums, spires, towers and clutter; it may stand as a tail-sitter. Every newer parameter
+defaults to "none", so a drawing made before them makes the very same ship. Its parameters, by
+section of the hull card (min–max or the words, default; lengths in squares, angles in degrees,
+shares 0–1):
 
 | section | parameters |
 | --- | --- |
-| Disc (primary hull) | `saucer` yes/no (yes): disc; `sLength` 10–36 (24): diameter; `sWidth` 0.6–1.4 (1): width (100% = round); `sThick` 1–10 (4): thickness at the centre; `sRim` 0.1–1 (0.35): thickness at the rim; `sProfile` `lens` / `dome` / `bowl` / `slab` (`lens`): profile; `sNotch` 0–0.8 (0): notch at the rear; `sNotchW` 0.1–0.9 (0.4): notch width; `sFront` 0–0.4 (0): flat cut at the front; `sBridge` 0–1 (0.5): bridge dome on top; `sEngines` 0–1 (0.5): engine deck at the rear edge |
+| Disc (primary hull) | `saucer` yes/no (yes): disc; `sLength` 10–36 (24): diameter; `sWidth` 0.5–2 (1): width (100% = round); `sBow` 0–1 (0): pointed bow (0 round: the front half narrows to a point); `sBowLen` 0.5–2.5 (1): the bow half against the stern half (more than 1: a teardrop, the widest point aft; the length stays `sLength`); `sThick` 1–10 (4): thickness at the centre; `sRim` 0.1–1 (0.35): thickness at the rim; `sProfile` `lens` / `dome` / `bowl` / `slab` (`lens`): profile; `sNotch` 0–0.8 (0): notch at the rear; `sNotchW` 0.1–0.9 (0.4): notch width; `sFront` 0–0.4 (0): flat cut at the front; `sRear` 0–0.6 (0): flat cut at the rear; `sBridge` 0–1 (0.5): bridge dome on top; `sEngines` 0–1 (0.5): engine deck at the rear edge |
 | Neck | `neck` 0–12 (5): length (0 = no neck); `neckAngle` -30–75 (35): lean back; `neckChord` 1–10 (4): depth, bow to stern; `neckWidth` 0.5–8 (2): thickness; `neckPos` 0–0.9 (0.35): under the disc: centre to rear |
-| Secondary hull | `hull2` yes/no (yes): secondary hull; `hLength` 8–40 (24): length; `hWidth` 2–14 (5): beam; `hHeight` 2–12 (5): height; `hProfile` `cigar` / `teardrop` / `box` / `wedge` (`cigar`): profile; `hTaper` 0–1 (0.4): taper to the rear; `hJoin` 0–1 (0.3): the neck joins it: front to rear; `dish` 0–1 (0.6): deflector dish at the bow; `dishPos` -1–1 (0): dish height (−1 low, 1 high); `bay` 0–1 (0.5): shuttle bay at the stern |
-| Nacelles | `nacelles` 0–6 (2): number; `nLength` 4–40 (20): length; `nDiam` 0.6–8 (2.4): diameter; `nShape` `cylinder` / `flattened` / `tapered` / `segmented` / `blade` (`cylinder`): shape; `nCap` yes/no (yes): glowing front caps; `nGrille` yes/no (yes): rear grilles; `nStrip` yes/no (yes): glowing strip on the inner side |
+| Secondary hull | `hull2` yes/no (yes): secondary hull; `hLength` 8–40 (24): length; `hWidth` 2–14 (5): beam; `hHeight` 2–12 (5): height; `hProfile` `cigar` / `teardrop` / `box` / `wedge` / `ogive` / `arrow` / `block` (`cigar`): profile; `hBow` 0–1 (0): pointed bow (0 the profile's own nose; more: longer and an ogive); `hTaper` 0–1 (0.4): taper to the rear; `hJoin` 0–1 (0.3): the neck joins it: front to rear; `dish` 0–1 (0.6): deflector dish at the bow; `dishPos` -1–1 (0): dish height (−1 low, 1 high); `bay` 0–1 (0.5): shuttle bay at the stern |
+| Nacelles | `nacelles` 0–6 (2): number; `nLength` 4–40 (20): length; `nDiam` 0.6–8 (2.4): diameter; `nShape` `cylinder` / `flattened` / `tapered` / `segmented` / `blade` (`cylinder`): shape; `nCap` yes/no (yes): glowing front caps; `nGrille` yes/no (yes): rear grilles; `nStrip` yes/no (yes): glowing strip on the inner side; `nEmbed` 0–1 (0): faired into the hull (0 on pylons; towards 1 the nacelles move to the hull's side at its height, a fairing joining them) |
 | Pylons and placement | `nMount` `hull2` / `saucer` (`hull2`): pylons start from; `nLevel` `above` / `level` / `below` / `split` (`above`): nacelles sit; `pLen` 0–14 (6): pylon length; `pAngle` 0–90 (30): pylon angle (0 flat, 90 upright); `pSweep` -45–60 (20): pylon sweep back; `pShape` `blade` / `strut` / `twin` / `wing` (`blade`): pylon shape; `pChord` 0.1–0.8 (0.35): pylon depth (share of the nacelle); `nFore` -16–16 (0): nacelles forward or aft; `nSpread` 1–8 (3): spacing, two on a side |
 | Extra modules | `rollbar` yes/no (no): bar between the nacelles; `pod` 0–1 (0): pod on top (size); `wings` 0–1 (0): wings (span); `wSweep` -10–60 (30): wing sweep; `saucer2` 0–1 (0): second disc (size); `s2Pos` 0–1 (0.5): second disc: rear to front |
-| Decks | `deckHeight` 0.75–3 (1.5): deck height (every kit has it) |
+| Arch and pod frame | `arch` 0–1 (0): an arch over the top, two legs and a bar (its span, a share of the disc's or the hull's width; 0 none; a pod rides it); `archH` 0.5–10 (2): its height over the hull; `archPos` -1–1 (-0.5): where, rear to front; `archChord` 0.5–8 (1.5): its depth; `podShape` `ellipsoid` / `box` / `wedge` / `disc` (`ellipsoid`): the pod's shape; `podW` 0.5–4 (1): its width (×); `podFrame` 0–8 (0): the pod raised on a frame of four struts (its height; 0 on the hull); `podFore` -16–16 (0): the pod forward or aft |
+| Fins and sponsons | `fins` 0–1 (0): fins, thin plates (their size; 0 none); `finDir` `down` / `up` / `side` / `cross` / `keel` (`down`): a pair below, above, at the sides, four in a cross, one above and one below; `finCant` 0–80 (30): their cant from upright (at the sides: their tilt up); `finSweep` 0–70 (40): their sweep; `finPos` 0–1 (0.15): where, rear to front; `sponsons` 0–1 (0): blisters on the flanks (their size); `spPos` 0–1 (0.5): where; `spLevel` -1–1 (0): their height |
+| Drive bells and engine block | `drives` 0–7 (0): drive bells at the stern (one on the axis, two to six in a ring, seven: six round one); `dDiam` 0.5–16 (3): a bell's diameter; `dLength` 0.5–16 (3): its length; `dFlare` 0–1 (0.5): its flare (0 a straight tube); `block` 0–1 (0): an engine block at the stern, wider than the hull (its size; the bells sit on it); `blockOff` -1–1 (0): off the keel line (an uneven, working ship); `blockH` -1–1 (0): its height |
+| Spine and modules | `spine` 0–60 (0): a spine behind the hull (its length; the bells move to its end); `spineW` 0.4–6 (1.2): its thickness; `spineOpen` yes/no (yes): an open lattice (else a closed beam, which decks can stand in); `modules` 0–16 (0): modules along the spine (with no spine, along the hull); `modAround` 1–6 (1): modules round each station; `modShape` `tank` / `box` / `drum` (`tank`); `modDiam` 0.5–14 (3); `modLen` 0.5–20 (4) |
+| Rings and drums | `rings` 0–3 (0): rings round the thrust axis; `ringKind` `ring` / `drum` (`ring`): a ring on spokes (a rotating habitat) or a solid drum; `ringR` 1–30 (8): outer radius; `ringT` 0.5–10 (2): the ring's thickness inward; `ringW` 0.5–30 (3): its width along the axis; `ringPos` 0–1 (0.5): where along the whole ship, rear to front; `ringGap` 0.5–20 (3): the gap between rings; `ringSpokes` 0–8 (4) |
+| Spires and lattice towers | `spires` 0–32 (0): spires in a grid under (or over) the body; `spDir` `down` / `up` / `both` (`down`); `spKind` `spire` / `lattice` (`spire`): solid spires (decks can stand in the wide ones) or lattice towers; `spLen` 1–60 (8); `spDiam` 0.3–8 (1.2): the base's diameter; `spTaper` 0–1 (0.7); `spSpacing` 1–12 (3); `spRows` 1–6 (2): rows across the beam; `spVary` 0–1 (0.3): the lengths' variety (the same on both sides) |
+| Towers and clutter | `towers` 0–4 (0): superstructure towers on top, set unevenly (decks can stand in them); `towerH` 0.5–12 (3); `clutter` 0–1 (0): industrial clutter, boxes, pipes and tanks on the top, the flanks and the bottom (its density; the same parameters always give the same clutter) |
+| Decks and orientation | `deckHeight` 0.75–3 (1.5): deck height (every kit has it); `orient` `level` / `tail` (`level`): level (decks along the thrust, the bow ahead) or a tail-sitter (decks across the thrust, the bow up: below) |
 
 The disc's profile: `lens` both faces curved, `dome` a dome on top and a flat-ish bottom, `bowl`
 the other way round, `slab` flat with a rounded rim. The secondary hull's: `cigar`, `teardrop`,
 `box`, `wedge` (low at the stern). With no disc (`saucer: false`) the secondary hull is the whole
 ship; with no secondary hull (`hull2: false`) the pylons start from the disc. Nacelles come in
 pairs (one each side) and an odd one sits on the keel line; `nLevel: split` puts the second pair
-below the first. The editor offers generic archetypes to start from, with names of our own:
-`explorer` (Explorer), `heavy-cruiser` (Heavy cruiser), `frigate` (Frigate), `escort` (Escort), `science-vessel` (Science vessel), `sleeper` (Sleeper ship); a user's presets are their own files (`starships-preset/1`: `{format, kit,
-name, params}`, and optionally `grid` and `model3d` as in a drawing), never part of the format; any
-kit's preset opens (Open a preset file, or a host's `ship-drawing:load`).
+below the first. The newer profiles: `ogive` a pointed bow tangent to the body, `arrow` an arrowhead from above
+(straight sides from a point at the bow to a broad stern, flat), `block` an industrial block (boxy,
+its nose's top sloping down to a flat bottom). The editor offers generic archetypes to start from,
+with names of our own: `explorer` (Explorer), `heavy-cruiser` (Heavy cruiser), `frigate`
+(Frigate), `escort` (Escort), `science-vessel` (Science vessel), `sleeper` (Sleeper ship),
+`arrowhead` (Arrowhead escort), `torch-ship` (Torch ship, a tail-sitter), `long-hauler` (Long
+hauler), `ring-ship` (Ring ship), `ore-tug` (Ore tug), `refinery` (Refinery platform).
+
+A user's presets are their own files, never part of the format: **`starships-preset/1`**
+(`{format, kit, name, params}`, and optionally `id`, `grid` and `model3d` as in a drawing,
+`requires` and `licence`), its schema in
+[`schema/starships-preset-1.schema.json`](../schema/starships-preset-1.schema.json). Any kit's
+preset opens (Open a preset file, or a host's `ship-drawing:load`). A preset made with the newer
+parts says so with `requires: {kitsRevision: 2}` (the kits' revision, `KITS_REVISION` in
+`web/kits.js`; `starships` may name a version or commit for people): an older editor drops the
+parameters it does not know and makes a plainer ship.
 
 ### `grid`
 What a square is: `{cell, unit}`. `cell` is a number above 0 (at most 1000 in the editor), `unit`
@@ -261,7 +296,18 @@ two differences:
   one deck height higher, `-1` one lower; with no disc, deck 0 slices the secondary hull's axis).
   A square belongs to deck `d` when its centre is inside a solid at that height
   (`kit.sectionField`, `deckHull(d, deck)` in `web/geometry.js`). Parts and openings fit their
-  own deck's squares; a deck above or below the ship has none.
+  own deck's squares; a deck above or below the ship has none. The solids decks can stand in: the
+  disc, the secondary hull, the neck, the second disc, the nacelles, the pod, the bridge dome, and
+  of the newer parts the fairings, sponsons, modules, a closed spine, the engine block, rings and
+  drums, towers and the wide solid spires (not fins, arches, struts, bells, lattices or clutter).
+
+**A tail-sitter** (`generic/saucer` with `orient: tail`) is the same solids stood on their stern:
+the thrust axis is up. A deck is the slice **across** the thrust axis, `id × deckHeight` squares
+along it from the middle of the secondary hull (or the disc's centre), so the decks are round or
+oval floors stacked from the drive up to the nose, deck 0 in the middle, higher ids towards the
+bow. The plan seen from above is the ship seen from its bow: the plan's `x` is the ship's
+up (dorsal side to the plan's right), its `y` the ship's beam (the other way round, so the turn
+is not a mirror). `suggestDecks` looks along the whole length for them.
 
 ## The 3D model
 
@@ -272,7 +318,11 @@ stacked in the order of their ids (deck 0 on top of -1…); for a kit of solids 
 slices above. A GLB from the editor faces glTF's front (the bow towards +Z, up +Y) and stands on
 its **keel**: its lowest point at y = 0, centred in plan (x = z = 0), so a map or a tabletop puts
 it on the ground at its position (`buildShip` makes it so with `origin: 'keel'`; its default,
-`'centre'`, centres the box).
+`'centre'`, centres the box). The rule holds for a tail-sitter too, which stands on its stern: its
+lowest point is the rim of its drive bells (or its stern), at y = 0; up (+Y) is its bow, and glTF's
+front (+Z) is the plan's right, the ship's dorsal side. The model of a tail-sitter is made as a
+level ship and turned by a half turn (kit `(x, y, h)` to model `(h, x, -y)`: a rotation, no
+mirror), so the same parameters make the same solids either way.
 
 ## Links: the sheet is the truth
 
@@ -302,6 +352,6 @@ path, drops unknown keys, cuts every string to its length, and refuses only a do
 ## Licences
 
 - The format, the schema and the examples: CC0 1.0.
-- The six hull kits and their outlines: CC0 1.0 (KITS-LICENSE).
+- The ten hull kits and their outlines: CC0 1.0 (KITS-LICENSE).
 - The editor's code: MIT (LICENSE).
 - A drawing: its author's, under `licence.drawing` (CC BY 4.0 unless they say otherwise).

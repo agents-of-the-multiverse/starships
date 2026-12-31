@@ -8,10 +8,19 @@
   "saucer:escort": "2f17c246",
   "saucer:science-vessel": "979f4930",
   "saucer:sleeper": "b115ad01",
+  "saucer:arrowhead": "f1693223",
+  "saucer:torch-ship": "0c91ee4f",
+  "saucer:long-hauler": "93eb17c0",
+  "saucer:ring-ship": "16df5157",
+  "saucer:ore-tug": "0de8ff25",
+  "saucer:refinery": "fe3775f8",
   "generic/wedge": "100ffb52",
   "generic/needle": "b91fe23c",
   "generic/cruiser": "39b71ade",
   "generic/hauler": "291d0bca",
   "generic/lifting-body": "caa6e396",
-  "generic/ring": "4676e8f1"
+  "generic/ring": "4676e8f1",
+  "generic/dart": "ed1f1beb",
+  "generic/tower": "c30da06c",
+  "generic/platform": "b48e1a93"
 }

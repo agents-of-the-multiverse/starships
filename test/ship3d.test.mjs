@@ -75,8 +75,10 @@ test('disc and nacelles: every archetype gives a symmetric hull of a sane size, 
     const d = saucer(pr.id);
     const H = G.hull(d);
     assert.ok(H.w <= 70 && H.h <= 70, `${pr.id}: ${H.w}×${H.h}`);
-    assert.ok(H.cells.size >= 100, `${pr.id}: ${H.cells.size}`);
-    for (const c of H.cells) { const [x, y] = c.split(',').map(Number); assert.ok(H.cells.has(x + ',' + (H.h - 1 - y)), `${pr.id} (${x},${y})`); }
+    // a tail-sitter's plan is its cross-section, much smaller than a ship seen from above
+    assert.ok(H.cells.size >= (pr.params.orient === 'tail' ? 30 : 100), `${pr.id}: ${H.cells.size}`);
+    // towers and clutter make a working ship uneven on purpose
+    if (!['blockOff', 'towers', 'clutter'].some((k) => pr.params[k])) for (const c of H.cells) { const [x, y] = c.split(',').map(Number); assert.ok(H.cells.has(x + ',' + (H.h - 1 - y)), `${pr.id} (${x},${y})`); }
     assert.ok(d.decks.length >= 1, pr.id);
   }
   // one nacelle (on the keel line), four (pairs above and below), none, a disc alone, a hull alone

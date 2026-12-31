@@ -1,0 +1,3206 @@
+{
+ "$comment": "Made by scripts/regression-fixture.mjs from the code before kits-2 (main df8be1b). Do not edit by hand.",
+ "drawings": [
+  {
+   "kit": "generic/wedge",
+   "from": "defaults",
+   "params": {
+    "length": 24,
+    "beam": 12,
+    "nose": 0.5,
+    "stern": 0.75,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-0",
+   "hull": {
+    "w": 26,
+    "h": 14,
+    "cells": "e7ea9236"
+   },
+   "deckCells": {
+    "0": "e7ea9236",
+    "1": "e7ea9236",
+    "-1": "e7ea9236"
+   },
+   "model": "2ff8854d"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 33,
+    "beam": 11,
+    "nose": 0.3,
+    "stern": 0.9,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-1",
+   "hull": {
+    "w": 35,
+    "h": 13,
+    "cells": "941e8e83"
+   },
+   "deckCells": {
+    "0": "941e8e83",
+    "1": "941e8e83",
+    "-1": "941e8e83"
+   },
+   "model": "8fe2f498"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 23,
+    "beam": 12,
+    "nose": 0.45,
+    "stern": 0.6,
+    "deckHeight": 2.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-2",
+   "hull": {
+    "w": 25,
+    "h": 14,
+    "cells": "a24fbe7d"
+   },
+   "deckCells": {
+    "0": "a24fbe7d",
+    "1": "a24fbe7d",
+    "-1": "a24fbe7d"
+   },
+   "model": "bdf3c330"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 47,
+    "beam": 13,
+    "nose": 0.8,
+    "stern": 0.75,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-3",
+   "hull": {
+    "w": 49,
+    "h": 15,
+    "cells": "7d41df12"
+   },
+   "deckCells": {
+    "0": "7d41df12",
+    "1": "7d41df12",
+    "-1": "7d41df12"
+   },
+   "model": "dae328d0"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 33,
+    "beam": 17,
+    "nose": 0.35,
+    "stern": 0.45,
+    "deckHeight": 2.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-4",
+   "hull": {
+    "w": 35,
+    "h": 19,
+    "cells": "50a7c5dd"
+   },
+   "deckCells": {
+    "0": "50a7c5dd",
+    "1": "50a7c5dd",
+    "-1": "50a7c5dd"
+   },
+   "model": "90da5cf4"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 34,
+    "beam": 18,
+    "nose": 0.8,
+    "stern": 0.6,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-5",
+   "hull": {
+    "w": 36,
+    "h": 20,
+    "cells": "a099b9a6"
+   },
+   "deckCells": {
+    "0": "a099b9a6",
+    "1": "a099b9a6",
+    "-1": "a099b9a6"
+   },
+   "model": "3fd4239c"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 40,
+    "beam": 19,
+    "nose": 1,
+    "stern": 0.9,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-6",
+   "hull": {
+    "w": 42,
+    "h": 21,
+    "cells": "f7e2083d"
+   },
+   "deckCells": {
+    "0": "f7e2083d",
+    "1": "f7e2083d",
+    "-1": "f7e2083d"
+   },
+   "model": "0ec597b1"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 46,
+    "beam": 24,
+    "nose": 0.85,
+    "stern": 0.95,
+    "deckHeight": 3
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-7",
+   "hull": {
+    "w": 48,
+    "h": 26,
+    "cells": "86ffb593"
+   },
+   "deckCells": {
+    "0": "86ffb593",
+    "1": "86ffb593",
+    "-1": "86ffb593"
+   },
+   "model": "5e53ee7b"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 23,
+    "beam": 10,
+    "nose": 0.65,
+    "stern": 1,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-8",
+   "hull": {
+    "w": 25,
+    "h": 12,
+    "cells": "29c0e71e"
+   },
+   "deckCells": {
+    "0": "29c0e71e",
+    "1": "29c0e71e",
+    "-1": "29c0e71e"
+   },
+   "model": "633e6f6a"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 24,
+    "beam": 20,
+    "nose": 0.45,
+    "stern": 0.95,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-9",
+   "hull": {
+    "w": 26,
+    "h": 22,
+    "cells": "c19040c1"
+   },
+   "deckCells": {
+    "0": "c19040c1",
+    "1": "c19040c1",
+    "-1": "c19040c1"
+   },
+   "model": "50c25c7c"
+  },
+  {
+   "kit": "generic/wedge",
+   "from": "random",
+   "params": {
+    "length": 22,
+    "beam": 17,
+    "nose": 0.6,
+    "stern": 0.8,
+    "deckHeight": 1.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-wedge-10",
+   "hull": {
+    "w": 24,
+    "h": 19,
+    "cells": "21fca753"
+   },
+   "deckCells": {
+    "0": "21fca753",
+    "1": "21fca753",
+    "-1": "21fca753"
+   },
+   "model": "a09c0944"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "defaults",
+   "params": {
+    "length": 30,
+    "beam": 6,
+    "fins": 0.5,
+    "nose": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-0",
+   "hull": {
+    "w": 32,
+    "h": 14,
+    "cells": "36b4abdd"
+   },
+   "deckCells": {
+    "0": "36b4abdd",
+    "1": "36b4abdd",
+    "-1": "36b4abdd"
+   },
+   "model": "8a772fdd"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 24,
+    "beam": 8,
+    "fins": 0.95,
+    "nose": 0.95,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-1",
+   "hull": {
+    "w": 26,
+    "h": 24,
+    "cells": "a96060b5"
+   },
+   "deckCells": {
+    "0": "a96060b5",
+    "1": "a96060b5",
+    "-1": "a96060b5"
+   },
+   "model": "58daa206"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 43,
+    "beam": 10,
+    "fins": 0.85,
+    "nose": 0.15,
+    "deckHeight": 0.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-2",
+   "hull": {
+    "w": 45,
+    "h": 28,
+    "cells": "3788d94f"
+   },
+   "deckCells": {
+    "0": "3788d94f",
+    "1": "3788d94f",
+    "-1": "3788d94f"
+   },
+   "model": "7e69775c"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 42,
+    "beam": 8,
+    "fins": 0.35,
+    "nose": 0.55,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-3",
+   "hull": {
+    "w": 44,
+    "h": 16,
+    "cells": "83431a36"
+   },
+   "deckCells": {
+    "0": "83431a36",
+    "1": "83431a36",
+    "-1": "83431a36"
+   },
+   "model": "5989f131"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 53,
+    "beam": 11,
+    "fins": 0.95,
+    "nose": 0.8,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-4",
+   "hull": {
+    "w": 55,
+    "h": 32,
+    "cells": "25c828f3"
+   },
+   "deckCells": {
+    "0": "25c828f3",
+    "1": "25c828f3",
+    "-1": "25c828f3"
+   },
+   "model": "fa0bca4a"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 27,
+    "beam": 7,
+    "fins": 0.65,
+    "nose": 0.55,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-5",
+   "hull": {
+    "w": 29,
+    "h": 18,
+    "cells": "da8a6a5d"
+   },
+   "deckCells": {
+    "0": "da8a6a5d",
+    "1": "da8a6a5d",
+    "-1": "da8a6a5d"
+   },
+   "model": "59534535"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 59,
+    "beam": 6,
+    "fins": 0.9,
+    "nose": 0.75,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-6",
+   "hull": {
+    "w": 61,
+    "h": 18,
+    "cells": "05efb1a0"
+   },
+   "deckCells": {
+    "0": "05efb1a0",
+    "1": "05efb1a0",
+    "-1": "05efb1a0"
+   },
+   "model": "c9cbade6"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 23,
+    "beam": 5,
+    "fins": 0.55,
+    "nose": 0.3,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-7",
+   "hull": {
+    "w": 25,
+    "h": 12,
+    "cells": "5ba862a5"
+   },
+   "deckCells": {
+    "0": "5ba862a5",
+    "1": "5ba862a5",
+    "-1": "5ba862a5"
+   },
+   "model": "18793bfc"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 39,
+    "beam": 12,
+    "fins": 0.15,
+    "nose": 0,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-8",
+   "hull": {
+    "w": 41,
+    "h": 18,
+    "cells": "69a0be41"
+   },
+   "deckCells": {
+    "0": "69a0be41",
+    "1": "69a0be41",
+    "-1": "69a0be41"
+   },
+   "model": "20dbb473"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 45,
+    "beam": 5,
+    "fins": 0.3,
+    "nose": 0.15,
+    "deckHeight": 2.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-9",
+   "hull": {
+    "w": 47,
+    "h": 10,
+    "cells": "fd1e05ee"
+   },
+   "deckCells": {
+    "0": "fd1e05ee",
+    "1": "fd1e05ee",
+    "-1": "fd1e05ee"
+   },
+   "model": "cd70251c"
+  },
+  {
+   "kit": "generic/needle",
+   "from": "random",
+   "params": {
+    "length": 45,
+    "beam": 5,
+    "fins": 1,
+    "nose": 1,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-needle-10",
+   "hull": {
+    "w": 47,
+    "h": 16,
+    "cells": "06c7e298"
+   },
+   "deckCells": {
+    "0": "06c7e298",
+    "1": "06c7e298",
+    "-1": "06c7e298"
+   },
+   "model": "604c74b5"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "defaults",
+   "params": {
+    "length": 34,
+    "beam": 14,
+    "prow": 0.75,
+    "waist": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-0",
+   "hull": {
+    "w": 36,
+    "h": 16,
+    "cells": "ba9b2d2a"
+   },
+   "deckCells": {
+    "0": "ba9b2d2a",
+    "1": "ba9b2d2a",
+    "-1": "ba9b2d2a"
+   },
+   "model": "da70bd1a"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 45,
+    "beam": 15,
+    "prow": 0.7,
+    "waist": 0.65,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-1",
+   "hull": {
+    "w": 47,
+    "h": 17,
+    "cells": "05af5cac"
+   },
+   "deckCells": {
+    "0": "05af5cac",
+    "1": "05af5cac",
+    "-1": "05af5cac"
+   },
+   "model": "20ac6d82"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 30,
+    "beam": 24,
+    "prow": 0.75,
+    "waist": 0.75,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-2",
+   "hull": {
+    "w": 32,
+    "h": 26,
+    "cells": "96ec60a0"
+   },
+   "deckCells": {
+    "0": "96ec60a0",
+    "1": "96ec60a0",
+    "-1": "96ec60a0"
+   },
+   "model": "0489c3ed"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 42,
+    "beam": 21,
+    "prow": 0.7,
+    "waist": 0.5,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-3",
+   "hull": {
+    "w": 44,
+    "h": 23,
+    "cells": "1abe8fe5"
+   },
+   "deckCells": {
+    "0": "1abe8fe5",
+    "1": "1abe8fe5",
+    "-1": "1abe8fe5"
+   },
+   "model": "090c3418"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 31,
+    "beam": 19,
+    "prow": 0.65,
+    "waist": 0.55,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-4",
+   "hull": {
+    "w": 33,
+    "h": 21,
+    "cells": "db39cfba"
+   },
+   "deckCells": {
+    "0": "db39cfba",
+    "1": "db39cfba",
+    "-1": "db39cfba"
+   },
+   "model": "82f911da"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 47,
+    "beam": 20,
+    "prow": 0.55,
+    "waist": 0.55,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-5",
+   "hull": {
+    "w": 49,
+    "h": 22,
+    "cells": "23d19a5d"
+   },
+   "deckCells": {
+    "0": "23d19a5d",
+    "1": "23d19a5d",
+    "-1": "23d19a5d"
+   },
+   "model": "6f78417a"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 52,
+    "beam": 19,
+    "prow": 0.85,
+    "waist": 0.55,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-6",
+   "hull": {
+    "w": 54,
+    "h": 21,
+    "cells": "0e2fece3"
+   },
+   "deckCells": {
+    "0": "0e2fece3",
+    "1": "0e2fece3",
+    "-1": "0e2fece3"
+   },
+   "model": "95777ff6"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 28,
+    "beam": 17,
+    "prow": 0.35,
+    "waist": 0.55,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-7",
+   "hull": {
+    "w": 30,
+    "h": 19,
+    "cells": "baccd505"
+   },
+   "deckCells": {
+    "0": "baccd505",
+    "1": "baccd505",
+    "-1": "baccd505"
+   },
+   "model": "d0b2d376"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 50,
+    "beam": 14,
+    "prow": 0.65,
+    "waist": 0.65,
+    "deckHeight": 1.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-8",
+   "hull": {
+    "w": 52,
+    "h": 16,
+    "cells": "222c3366"
+   },
+   "deckCells": {
+    "0": "222c3366",
+    "1": "222c3366",
+    "-1": "222c3366"
+   },
+   "model": "7265f44e"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 34,
+    "beam": 19,
+    "prow": 1,
+    "waist": 0.5,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-9",
+   "hull": {
+    "w": 36,
+    "h": 21,
+    "cells": "81b1aab0"
+   },
+   "deckCells": {
+    "0": "81b1aab0",
+    "1": "81b1aab0",
+    "-1": "81b1aab0"
+   },
+   "model": "5e42e369"
+  },
+  {
+   "kit": "generic/cruiser",
+   "from": "random",
+   "params": {
+    "length": 46,
+    "beam": 17,
+    "prow": 0.4,
+    "waist": 0.5,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-cruiser-10",
+   "hull": {
+    "w": 48,
+    "h": 19,
+    "cells": "7d1cf72a"
+   },
+   "deckCells": {
+    "0": "7d1cf72a",
+    "1": "7d1cf72a",
+    "-1": "7d1cf72a"
+   },
+   "model": "c46f2999"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "defaults",
+   "params": {
+    "length": 28,
+    "beam": 12,
+    "pods": 2,
+    "cab": 0.18,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-0",
+   "hull": {
+    "w": 30,
+    "h": 14,
+    "cells": "28c87c0d"
+   },
+   "deckCells": {
+    "0": "28c87c0d",
+    "1": "28c87c0d",
+    "-1": "28c87c0d"
+   },
+   "model": "e0fa61ba"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 42,
+    "beam": 17,
+    "pods": 3,
+    "cab": 0.18,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-1",
+   "hull": {
+    "w": 44,
+    "h": 19,
+    "cells": "b3e33761"
+   },
+   "deckCells": {
+    "0": "b3e33761",
+    "1": "b3e33761",
+    "-1": "b3e33761"
+   },
+   "model": "9b890397"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 36,
+    "beam": 23,
+    "pods": 4,
+    "cab": 0.12,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-2",
+   "hull": {
+    "w": 38,
+    "h": 25,
+    "cells": "31cbde2a"
+   },
+   "deckCells": {
+    "0": "31cbde2a",
+    "1": "31cbde2a",
+    "-1": "31cbde2a"
+   },
+   "model": "d7e2cbfa"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 28,
+    "beam": 15,
+    "pods": 2,
+    "cab": 0.24,
+    "deckHeight": 3
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-3",
+   "hull": {
+    "w": 30,
+    "h": 17,
+    "cells": "13096caf"
+   },
+   "deckCells": {
+    "0": "13096caf",
+    "1": "13096caf",
+    "-1": "13096caf"
+   },
+   "model": "87fdc7dc"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 52,
+    "beam": 14,
+    "pods": 2,
+    "cab": 0.24,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-4",
+   "hull": {
+    "w": 54,
+    "h": 16,
+    "cells": "35b3b86c"
+   },
+   "deckCells": {
+    "0": "35b3b86c",
+    "1": "35b3b86c",
+    "-1": "35b3b86c"
+   },
+   "model": "accdedc9"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 39,
+    "beam": 15,
+    "pods": 1,
+    "cab": 0.12,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-5",
+   "hull": {
+    "w": 41,
+    "h": 17,
+    "cells": "dc32e732"
+   },
+   "deckCells": {
+    "0": "dc32e732",
+    "1": "dc32e732",
+    "-1": "dc32e732"
+   },
+   "model": "b3f57ad0"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 31,
+    "beam": 15,
+    "pods": 3,
+    "cab": 0.18,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-6",
+   "hull": {
+    "w": 33,
+    "h": 17,
+    "cells": "85955536"
+   },
+   "deckCells": {
+    "0": "85955536",
+    "1": "85955536",
+    "-1": "85955536"
+   },
+   "model": "ad826dde"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 54,
+    "beam": 10,
+    "pods": 3,
+    "cab": 0.14,
+    "deckHeight": 3
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-7",
+   "hull": {
+    "w": 56,
+    "h": 12,
+    "cells": "9f469121"
+   },
+   "deckCells": {
+    "0": "9f469121",
+    "1": "9f469121",
+    "-1": "9f469121"
+   },
+   "model": "3b2c0d94"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 43,
+    "beam": 14,
+    "pods": 2,
+    "cab": 0.12,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-8",
+   "hull": {
+    "w": 45,
+    "h": 16,
+    "cells": "3bdb17d4"
+   },
+   "deckCells": {
+    "0": "3bdb17d4",
+    "1": "3bdb17d4",
+    "-1": "3bdb17d4"
+   },
+   "model": "0dd7893b"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 41,
+    "beam": 8,
+    "pods": 1,
+    "cab": 0.26,
+    "deckHeight": 2.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-9",
+   "hull": {
+    "w": 43,
+    "h": 10,
+    "cells": "db502fe0"
+   },
+   "deckCells": {
+    "0": "db502fe0",
+    "1": "db502fe0",
+    "-1": "db502fe0"
+   },
+   "model": "c733f72f"
+  },
+  {
+   "kit": "generic/hauler",
+   "from": "random",
+   "params": {
+    "length": 30,
+    "beam": 13,
+    "pods": 3,
+    "cab": 0.26,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-hauler-10",
+   "hull": {
+    "w": 32,
+    "h": 15,
+    "cells": "a8b09e08"
+   },
+   "deckCells": {
+    "0": "a8b09e08",
+    "1": "a8b09e08",
+    "-1": "a8b09e08"
+   },
+   "model": "cdf95968"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "defaults",
+   "params": {
+    "length": 24,
+    "beam": 14,
+    "blunt": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-0",
+   "hull": {
+    "w": 26,
+    "h": 16,
+    "cells": "1a8ebf21"
+   },
+   "deckCells": {
+    "0": "1a8ebf21",
+    "1": "1a8ebf21",
+    "-1": "1a8ebf21"
+   },
+   "model": "6ed7cab3"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 23,
+    "beam": 15,
+    "blunt": 1,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-1",
+   "hull": {
+    "w": 25,
+    "h": 17,
+    "cells": "6fa28d42"
+   },
+   "deckCells": {
+    "0": "6fa28d42",
+    "1": "6fa28d42",
+    "-1": "6fa28d42"
+   },
+   "model": "8e5c3ae1"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 21,
+    "beam": 10,
+    "blunt": 0.15,
+    "deckHeight": 1.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-2",
+   "hull": {
+    "w": 23,
+    "h": 12,
+    "cells": "ec2be7fb"
+   },
+   "deckCells": {
+    "0": "ec2be7fb",
+    "1": "ec2be7fb",
+    "-1": "ec2be7fb"
+   },
+   "model": "fef80272"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 25,
+    "beam": 21,
+    "blunt": 0.9,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-3",
+   "hull": {
+    "w": 27,
+    "h": 23,
+    "cells": "271f9c83"
+   },
+   "deckCells": {
+    "0": "271f9c83",
+    "1": "271f9c83",
+    "-1": "271f9c83"
+   },
+   "model": "88bcade4"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 21,
+    "beam": 14,
+    "blunt": 0.6,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-4",
+   "hull": {
+    "w": 23,
+    "h": 16,
+    "cells": "bd829cf3"
+   },
+   "deckCells": {
+    "0": "bd829cf3",
+    "1": "bd829cf3",
+    "-1": "bd829cf3"
+   },
+   "model": "c4b40446"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 40,
+    "beam": 10,
+    "blunt": 0.05,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-5",
+   "hull": {
+    "w": 42,
+    "h": 12,
+    "cells": "54e53fb6"
+   },
+   "deckCells": {
+    "0": "54e53fb6",
+    "1": "54e53fb6",
+    "-1": "54e53fb6"
+   },
+   "model": "862983ac"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 37,
+    "beam": 18,
+    "blunt": 0.1,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-6",
+   "hull": {
+    "w": 39,
+    "h": 20,
+    "cells": "87d5f58e"
+   },
+   "deckCells": {
+    "0": "87d5f58e",
+    "1": "87d5f58e",
+    "-1": "87d5f58e"
+   },
+   "model": "6865f754"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 31,
+    "beam": 21,
+    "blunt": 0.6,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-7",
+   "hull": {
+    "w": 33,
+    "h": 23,
+    "cells": "481a3323"
+   },
+   "deckCells": {
+    "0": "481a3323",
+    "1": "481a3323",
+    "-1": "481a3323"
+   },
+   "model": "9ad32a4f"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 24,
+    "beam": 17,
+    "blunt": 0.5,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-8",
+   "hull": {
+    "w": 26,
+    "h": 19,
+    "cells": "0758d405"
+   },
+   "deckCells": {
+    "0": "0758d405",
+    "1": "0758d405",
+    "-1": "0758d405"
+   },
+   "model": "5dc4a1d8"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 33,
+    "beam": 11,
+    "blunt": 0.95,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-9",
+   "hull": {
+    "w": 35,
+    "h": 13,
+    "cells": "c5e0fd7d"
+   },
+   "deckCells": {
+    "0": "c5e0fd7d",
+    "1": "c5e0fd7d",
+    "-1": "c5e0fd7d"
+   },
+   "model": "22aef188"
+  },
+  {
+   "kit": "generic/lifting-body",
+   "from": "random",
+   "params": {
+    "length": 29,
+    "beam": 14,
+    "blunt": 0.25,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-lifting-body-10",
+   "hull": {
+    "w": 31,
+    "h": 16,
+    "cells": "8f8eede4"
+   },
+   "deckCells": {
+    "0": "8f8eede4",
+    "1": "8f8eede4",
+    "-1": "8f8eede4"
+   },
+   "model": "c077502d"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "defaults",
+   "params": {
+    "diameter": 30,
+    "ring": 5,
+    "hub": 6,
+    "spokes": 4,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-0",
+   "hull": {
+    "w": 32,
+    "h": 32,
+    "cells": "253487b0"
+   },
+   "deckCells": {
+    "0": "253487b0",
+    "1": "253487b0",
+    "-1": "253487b0"
+   },
+   "model": "4f052d4c"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 38,
+    "ring": 7,
+    "hub": 7,
+    "spokes": 2,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-1",
+   "hull": {
+    "w": 40,
+    "h": 40,
+    "cells": "f8242fe4"
+   },
+   "deckCells": {
+    "0": "f8242fe4",
+    "1": "f8242fe4",
+    "-1": "f8242fe4"
+   },
+   "model": "c633b14e"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 36,
+    "ring": 10,
+    "hub": 8,
+    "spokes": 4,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-2",
+   "hull": {
+    "w": 38,
+    "h": 38,
+    "cells": "6a535512"
+   },
+   "deckCells": {
+    "0": "6a535512",
+    "1": "6a535512",
+    "-1": "6a535512"
+   },
+   "model": "c40feb9b"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 51,
+    "ring": 7,
+    "hub": 11,
+    "spokes": 3,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-3",
+   "hull": {
+    "w": 53,
+    "h": 53,
+    "cells": "afad37f2"
+   },
+   "deckCells": {
+    "0": "afad37f2",
+    "1": "afad37f2",
+    "-1": "afad37f2"
+   },
+   "model": "48982494"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 47,
+    "ring": 9,
+    "hub": 6,
+    "spokes": 2,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-4",
+   "hull": {
+    "w": 49,
+    "h": 49,
+    "cells": "6d3247bb"
+   },
+   "deckCells": {
+    "0": "6d3247bb",
+    "1": "6d3247bb",
+    "-1": "6d3247bb"
+   },
+   "model": "fc393677"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 30,
+    "ring": 9,
+    "hub": 11,
+    "spokes": 6,
+    "deckHeight": 1
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-5",
+   "hull": {
+    "w": 32,
+    "h": 32,
+    "cells": "359667c2"
+   },
+   "deckCells": {
+    "0": "359667c2",
+    "1": "359667c2",
+    "-1": "359667c2"
+   },
+   "model": "e0841d24"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 27,
+    "ring": 10,
+    "hub": 8,
+    "spokes": 4,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-6",
+   "hull": {
+    "w": 29,
+    "h": 29,
+    "cells": "bc0758e1"
+   },
+   "deckCells": {
+    "0": "bc0758e1",
+    "1": "bc0758e1",
+    "-1": "bc0758e1"
+   },
+   "model": "38cd357b"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 27,
+    "ring": 4,
+    "hub": 7,
+    "spokes": 6,
+    "deckHeight": 2
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-7",
+   "hull": {
+    "w": 29,
+    "h": 29,
+    "cells": "73cf6c66"
+   },
+   "deckCells": {
+    "0": "73cf6c66",
+    "1": "73cf6c66",
+    "-1": "73cf6c66"
+   },
+   "model": "25b028b3"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 54,
+    "ring": 9,
+    "hub": 9,
+    "spokes": 2,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-8",
+   "hull": {
+    "w": 56,
+    "h": 56,
+    "cells": "e99640b2"
+   },
+   "deckCells": {
+    "0": "e99640b2",
+    "1": "e99640b2",
+    "-1": "e99640b2"
+   },
+   "model": "613ae48a"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 32,
+    "ring": 8,
+    "hub": 8,
+    "spokes": 5,
+    "deckHeight": 0.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-9",
+   "hull": {
+    "w": 34,
+    "h": 34,
+    "cells": "ae8f0ff2"
+   },
+   "deckCells": {
+    "0": "ae8f0ff2",
+    "1": "ae8f0ff2",
+    "-1": "ae8f0ff2"
+   },
+   "model": "8be44b79"
+  },
+  {
+   "kit": "generic/ring",
+   "from": "random",
+   "params": {
+    "diameter": 57,
+    "ring": 3,
+    "hub": 4,
+    "spokes": 4,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    -1,
+    0,
+    1
+   ],
+   "id": "sd-reg-ring-10",
+   "hull": {
+    "w": 59,
+    "h": 59,
+    "cells": "53427c29"
+   },
+   "deckCells": {
+    "0": "53427c29",
+    "1": "53427c29",
+    "-1": "53427c29"
+   },
+   "model": "1c4aef68"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "defaults",
+   "params": {
+    "saucer": true,
+    "sLength": 24,
+    "sWidth": 1,
+    "sThick": 4,
+    "sRim": 0.35,
+    "sProfile": "lens",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.5,
+    "sEngines": 0.5,
+    "neck": 5,
+    "neckAngle": 35,
+    "neckChord": 4,
+    "neckWidth": 2,
+    "neckPos": 0.35,
+    "hull2": true,
+    "hLength": 24,
+    "hWidth": 5,
+    "hHeight": 5,
+    "hProfile": "cigar",
+    "hTaper": 0.4,
+    "hJoin": 0.3,
+    "dish": 0.6,
+    "dishPos": 0,
+    "bay": 0.5,
+    "nacelles": 2,
+    "nLength": 20,
+    "nDiam": 2.4,
+    "nShape": "cylinder",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "above",
+    "pLen": 6,
+    "pAngle": 30,
+    "pSweep": 20,
+    "pShape": "blade",
+    "pChord": 0.35,
+    "nFore": 0,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7
+   ],
+   "id": "sd-reg-saucer-0",
+   "hull": {
+    "w": 40,
+    "h": 26,
+    "cells": "0311ac41"
+   },
+   "deckCells": {
+    "0": "53573182",
+    "1": "22cfcd07",
+    "-1": "22cfcd07",
+    "-2": "42fec660",
+    "-3": "31bd4cf6",
+    "-4": "33b0df4f",
+    "-5": "ca13ccc2",
+    "-6": "0c4e6b55",
+    "-7": "5de8dfa7"
+   },
+   "model": "ab677b53"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset explorer",
+   "params": {
+    "saucer": true,
+    "sLength": 30,
+    "sWidth": 1,
+    "sThick": 5,
+    "sRim": 0.3,
+    "sProfile": "lens",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.6,
+    "sEngines": 0.6,
+    "neck": 5,
+    "neckAngle": 30,
+    "neckChord": 5,
+    "neckWidth": 2.5,
+    "neckPos": 0.4,
+    "hull2": true,
+    "hLength": 26,
+    "hWidth": 6,
+    "hHeight": 6,
+    "hProfile": "cigar",
+    "hTaper": 0.45,
+    "hJoin": 0.25,
+    "dish": 0.7,
+    "dishPos": 0,
+    "bay": 0.6,
+    "nacelles": 2,
+    "nLength": 24,
+    "nDiam": 2.6,
+    "nShape": "cylinder",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "above",
+    "pLen": 7,
+    "pAngle": 35,
+    "pSweep": 25,
+    "pShape": "blade",
+    "pChord": 0.3,
+    "nFore": -2,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8
+   ],
+   "id": "sd-reg-saucer-1",
+   "hull": {
+    "w": 49,
+    "h": 32,
+    "cells": "7907602f"
+   },
+   "deckCells": {
+    "0": "61fc6dfc",
+    "1": "9008895c",
+    "2": "baf8b2ec",
+    "-1": "9008895c",
+    "-2": "db2e7a75",
+    "-3": "f4e9312b",
+    "-4": "b23545cd",
+    "-5": "63c1277f",
+    "-6": "113da8ac",
+    "-7": "ecf8b5c1",
+    "-8": "6ec3954c"
+   },
+   "model": "861325cd"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset heavy-cruiser",
+   "params": {
+    "saucer": true,
+    "sLength": 26,
+    "sWidth": 1.1,
+    "sThick": 4.5,
+    "sRim": 0.5,
+    "sProfile": "slab",
+    "sNotch": 0.25,
+    "sNotchW": 0.3,
+    "sFront": 0,
+    "sBridge": 0.4,
+    "sEngines": 0.8,
+    "neck": 2.5,
+    "neckAngle": 10,
+    "neckChord": 8,
+    "neckWidth": 4,
+    "neckPos": 0.5,
+    "hull2": true,
+    "hLength": 30,
+    "hWidth": 7,
+    "hHeight": 6,
+    "hProfile": "box",
+    "hTaper": 0.3,
+    "hJoin": 0.2,
+    "dish": 0.5,
+    "dishPos": 0,
+    "bay": 0.8,
+    "nacelles": 4,
+    "nLength": 22,
+    "nDiam": 2.2,
+    "nShape": "flattened",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "split",
+    "pLen": 6,
+    "pAngle": 40,
+    "pSweep": 10,
+    "pShape": "blade",
+    "pChord": 0.45,
+    "nFore": 0,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6
+   ],
+   "id": "sd-reg-saucer-2",
+   "hull": {
+    "w": 48,
+    "h": 31,
+    "cells": "488b7453"
+   },
+   "deckCells": {
+    "0": "9f1408f7",
+    "1": "1385e814",
+    "-1": "ce56794a",
+    "-2": "c54182b1",
+    "-3": "fde12335",
+    "-4": "78483f72",
+    "-5": "78483f72",
+    "-6": "a4b0924e"
+   },
+   "model": "644149a1"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset frigate",
+   "params": {
+    "saucer": true,
+    "sLength": 20,
+    "sWidth": 1,
+    "sThick": 3.5,
+    "sRim": 0.35,
+    "sProfile": "lens",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.5,
+    "sEngines": 0.4,
+    "neck": 1.5,
+    "neckAngle": 20,
+    "neckChord": 5,
+    "neckWidth": 3,
+    "neckPos": 0.35,
+    "hull2": true,
+    "hLength": 18,
+    "hWidth": 5,
+    "hHeight": 4,
+    "hProfile": "wedge",
+    "hTaper": 0.5,
+    "hJoin": 0.4,
+    "dish": 0.4,
+    "dishPos": 0,
+    "bay": 0.3,
+    "nacelles": 2,
+    "nLength": 15,
+    "nDiam": 2,
+    "nShape": "tapered",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "below",
+    "pLen": 5,
+    "pAngle": 20,
+    "pSweep": 35,
+    "pShape": "wing",
+    "pChord": 0.5,
+    "nFore": -1,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -8,
+    -9
+   ],
+   "id": "sd-reg-saucer-3",
+   "hull": {
+    "w": 30,
+    "h": 22,
+    "cells": "d91fe1d1"
+   },
+   "deckCells": {
+    "0": "0b300be4",
+    "1": "b1e7167d",
+    "-1": "9085da32",
+    "-2": "0fba8a89",
+    "-3": "e634d6a0",
+    "-4": "2b39774d",
+    "-8": "0a892542",
+    "-9": "18287fec"
+   },
+   "model": "be59ad92"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset escort",
+   "params": {
+    "saucer": true,
+    "sLength": 15,
+    "sWidth": 1.25,
+    "sThick": 3,
+    "sRim": 0.6,
+    "sProfile": "slab",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0.2,
+    "sBridge": 0.3,
+    "sEngines": 0.9,
+    "neck": 0,
+    "neckAngle": 35,
+    "neckChord": 4,
+    "neckWidth": 2,
+    "neckPos": 0.35,
+    "hull2": false,
+    "hLength": 24,
+    "hWidth": 5,
+    "hHeight": 5,
+    "hProfile": "cigar",
+    "hTaper": 0.4,
+    "hJoin": 0.3,
+    "dish": 0.6,
+    "dishPos": 0,
+    "bay": 0.5,
+    "nacelles": 2,
+    "nLength": 11,
+    "nDiam": 1.6,
+    "nShape": "blade",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "level",
+    "pLen": 1,
+    "pAngle": 30,
+    "pSweep": 0,
+    "pShape": "wing",
+    "pChord": 0.7,
+    "nFore": 2,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0.15,
+    "wSweep": 40,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    0
+   ],
+   "id": "sd-reg-saucer-4",
+   "hull": {
+    "w": 16,
+    "h": 22,
+    "cells": "f0f16914"
+   },
+   "deckCells": {
+    "0": "f0f16914"
+   },
+   "model": "02b59213"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset science-vessel",
+   "params": {
+    "saucer": true,
+    "sLength": 18,
+    "sWidth": 1,
+    "sThick": 4,
+    "sRim": 0.25,
+    "sProfile": "dome",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.8,
+    "sEngines": 0.3,
+    "neck": 6,
+    "neckAngle": 50,
+    "neckChord": 3,
+    "neckWidth": 1.5,
+    "neckPos": 0.2,
+    "hull2": true,
+    "hLength": 20,
+    "hWidth": 4.5,
+    "hHeight": 4.5,
+    "hProfile": "teardrop",
+    "hTaper": 0.6,
+    "hJoin": 0.15,
+    "dish": 0.95,
+    "dishPos": -0.3,
+    "bay": 0.4,
+    "nacelles": 3,
+    "nLength": 16,
+    "nDiam": 1.8,
+    "nShape": "segmented",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "below",
+    "pLen": 4,
+    "pAngle": 25,
+    "pSweep": 30,
+    "pShape": "strut",
+    "pChord": 0.35,
+    "nFore": 0,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0.5,
+    "wings": 0,
+    "wSweep": 30,
+    "saucer2": 0.45,
+    "s2Pos": 0.35,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    2,
+    1,
+    0,
+    -1,
+    -3,
+    -4,
+    -5,
+    -8,
+    -11,
+    -12
+   ],
+   "id": "sd-reg-saucer-5",
+   "hull": {
+    "w": 37,
+    "h": 20,
+    "cells": "166f884c"
+   },
+   "deckCells": {
+    "0": "48e9597c",
+    "1": "b2dc2994",
+    "2": "791ec420",
+    "-1": "60e2cb70",
+    "-3": "0cd87d18",
+    "-4": "92785e10",
+    "-5": "e169137a",
+    "-8": "f3b0550e",
+    "-11": "90953820",
+    "-12": "8c1d136e"
+   },
+   "model": "4e1e0c32"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "preset sleeper",
+   "params": {
+    "saucer": false,
+    "sLength": 24,
+    "sWidth": 1,
+    "sThick": 4,
+    "sRim": 0.35,
+    "sProfile": "lens",
+    "sNotch": 0,
+    "sNotchW": 0.4,
+    "sFront": 0,
+    "sBridge": 0.5,
+    "sEngines": 0.5,
+    "neck": 5,
+    "neckAngle": 35,
+    "neckChord": 4,
+    "neckWidth": 2,
+    "neckPos": 0.35,
+    "hull2": true,
+    "hLength": 36,
+    "hWidth": 6,
+    "hHeight": 5,
+    "hProfile": "box",
+    "hTaper": 0.2,
+    "hJoin": 0.5,
+    "dish": 0,
+    "dishPos": 0,
+    "bay": 0.4,
+    "nacelles": 2,
+    "nLength": 9,
+    "nDiam": 2.4,
+    "nShape": "cylinder",
+    "nCap": false,
+    "nGrille": false,
+    "nStrip": false,
+    "nMount": "hull2",
+    "nLevel": "level",
+    "pLen": 1.5,
+    "pAngle": 30,
+    "pSweep": 0,
+    "pShape": "strut",
+    "pChord": 0.35,
+    "nFore": -1,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0,
+    "wings": 0.1,
+    "wSweep": 0,
+    "saucer2": 0,
+    "s2Pos": 0.5,
+    "deckHeight": 1.5
+   },
+   "decks": [
+    1,
+    0,
+    -1
+   ],
+   "id": "sd-reg-saucer-6",
+   "hull": {
+    "w": 41,
+    "h": 14,
+    "cells": "71dc933f"
+   },
+   "deckCells": {
+    "0": "71dc933f",
+    "1": "e9f309e3",
+    "-1": "e9f309e3"
+   },
+   "model": "c888ba43"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": false,
+    "sLength": 32,
+    "sWidth": 1.2,
+    "sThick": 5.5,
+    "sRim": 0.6,
+    "sProfile": "lens",
+    "sNotch": 0.25,
+    "sNotchW": 0.65,
+    "sFront": 0.15,
+    "sBridge": 0.7,
+    "sEngines": 0.2,
+    "neck": 11.5,
+    "neckAngle": -15,
+    "neckChord": 1.5,
+    "neckWidth": 1,
+    "neckPos": 0.3,
+    "hull2": false,
+    "hLength": 12,
+    "hWidth": 12,
+    "hHeight": 4,
+    "hProfile": "box",
+    "hTaper": 0.75,
+    "hJoin": 0.7,
+    "dish": 0.9,
+    "dishPos": -0.5,
+    "bay": 0.35,
+    "nacelles": 3,
+    "nLength": 12,
+    "nDiam": 5.6,
+    "nShape": "tapered",
+    "nCap": false,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "below",
+    "pLen": 4,
+    "pAngle": 50,
+    "pSweep": -40,
+    "pShape": "strut",
+    "pChord": 0.1,
+    "nFore": 7,
+    "nSpread": 3,
+    "rollbar": false,
+    "pod": 0.35,
+    "wings": 0.35,
+    "wSweep": -10,
+    "saucer2": 0.7,
+    "s2Pos": 0.5,
+    "deckHeight": 3
+   },
+   "decks": [
+    0,
+    -1,
+    -2,
+    -3
+   ],
+   "id": "sd-reg-saucer-7",
+   "hull": {
+    "w": 19,
+    "h": 26,
+    "cells": "1294ab87"
+   },
+   "deckCells": {
+    "0": "3d3306a8",
+    "-1": "8e8cf5ad",
+    "-2": "382622ef",
+    "-3": "bada51d5"
+   },
+   "model": "96d8c212"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": false,
+    "sLength": 32,
+    "sWidth": 1.15,
+    "sThick": 5.5,
+    "sRim": 0.75,
+    "sProfile": "dome",
+    "sNotch": 0.6,
+    "sNotchW": 0.1,
+    "sFront": 0.4,
+    "sBridge": 0.35,
+    "sEngines": 0.55,
+    "neck": 6.5,
+    "neckAngle": -15,
+    "neckChord": 4,
+    "neckWidth": 5.5,
+    "neckPos": 0.15,
+    "hull2": false,
+    "hLength": 33,
+    "hWidth": 6.5,
+    "hHeight": 3.5,
+    "hProfile": "teardrop",
+    "hTaper": 0.05,
+    "hJoin": 0.25,
+    "dish": 0.45,
+    "dishPos": 0,
+    "bay": 0.65,
+    "nacelles": 1,
+    "nLength": 30,
+    "nDiam": 5.4,
+    "nShape": "blade",
+    "nCap": false,
+    "nGrille": false,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "below",
+    "pLen": 13,
+    "pAngle": 70,
+    "pSweep": -40,
+    "pShape": "twin",
+    "pChord": 0.65,
+    "nFore": 12,
+    "nSpread": 2.5,
+    "rollbar": true,
+    "pod": 0.75,
+    "wings": 0.6,
+    "wSweep": 55,
+    "saucer2": 0.8,
+    "s2Pos": 0.35,
+    "deckHeight": 3
+   },
+   "decks": [
+    2,
+    1,
+    0,
+    -4,
+    -5,
+    -6
+   ],
+   "id": "sd-reg-saucer-8",
+   "hull": {
+    "w": 42,
+    "h": 9,
+    "cells": "117d22b8"
+   },
+   "deckCells": {
+    "0": "ed5a0c1a",
+    "1": "010b8cb6",
+    "2": "6be14e69",
+    "-4": "2df727b1",
+    "-5": "335d34e6",
+    "-6": "245cac85"
+   },
+   "model": "64abc090"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": true,
+    "sLength": 29,
+    "sWidth": 0.7,
+    "sThick": 3,
+    "sRim": 0.25,
+    "sProfile": "dome",
+    "sNotch": 0.35,
+    "sNotchW": 0.1,
+    "sFront": 0.05,
+    "sBridge": 0.7,
+    "sEngines": 0.15,
+    "neck": 4,
+    "neckAngle": -5,
+    "neckChord": 2.5,
+    "neckWidth": 1.5,
+    "neckPos": 0.55,
+    "hull2": true,
+    "hLength": 34,
+    "hWidth": 7.5,
+    "hHeight": 4.5,
+    "hProfile": "box",
+    "hTaper": 0.5,
+    "hJoin": 1,
+    "dish": 0.75,
+    "dishPos": 0.1,
+    "bay": 0.5,
+    "nacelles": 2,
+    "nLength": 22,
+    "nDiam": 7.4,
+    "nShape": "tapered",
+    "nCap": false,
+    "nGrille": false,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "level",
+    "pLen": 9,
+    "pAngle": 35,
+    "pSweep": -10,
+    "pShape": "blade",
+    "pChord": 0.15,
+    "nFore": -4.5,
+    "nSpread": 5,
+    "rollbar": true,
+    "pod": 0.25,
+    "wings": 0.05,
+    "wSweep": 0,
+    "saucer2": 1,
+    "s2Pos": 0.8,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    1,
+    0,
+    -1,
+    -2,
+    -3
+   ],
+   "id": "sd-reg-saucer-9",
+   "hull": {
+    "w": 50,
+    "h": 44,
+    "cells": "77685623"
+   },
+   "deckCells": {
+    "0": "22a96ff8",
+    "1": "5ba0fec9",
+    "-1": "ace236d0",
+    "-2": "3925d800",
+    "-3": "670b0c34"
+   },
+   "model": "5d5aef83"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": false,
+    "sLength": 12,
+    "sWidth": 1.3,
+    "sThick": 8,
+    "sRim": 0.7,
+    "sProfile": "bowl",
+    "sNotch": 0.7,
+    "sNotchW": 0.4,
+    "sFront": 0.3,
+    "sBridge": 0.1,
+    "sEngines": 0.15,
+    "neck": 6,
+    "neckAngle": 5,
+    "neckChord": 9,
+    "neckWidth": 1.5,
+    "neckPos": 0.2,
+    "hull2": true,
+    "hLength": 15,
+    "hWidth": 9.5,
+    "hHeight": 7.5,
+    "hProfile": "wedge",
+    "hTaper": 0.75,
+    "hJoin": 0.35,
+    "dish": 0.95,
+    "dishPos": -0.2,
+    "bay": 0.35,
+    "nacelles": 2,
+    "nLength": 31,
+    "nDiam": 7.6,
+    "nShape": "flattened",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "below",
+    "pLen": 1.5,
+    "pAngle": 5,
+    "pSweep": -5,
+    "pShape": "wing",
+    "pChord": 0.55,
+    "nFore": -14,
+    "nSpread": 5,
+    "rollbar": false,
+    "pod": 0.75,
+    "wings": 1,
+    "wSweep": 40,
+    "saucer2": 0.1,
+    "s2Pos": 0.7,
+    "deckHeight": 1.25
+   },
+   "decks": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    -1,
+    -2
+   ],
+   "id": "sd-reg-saucer-10",
+   "hull": {
+    "w": 33,
+    "h": 26,
+    "cells": "9457b79c"
+   },
+   "deckCells": {
+    "0": "af0b62fb",
+    "1": "4b59befe",
+    "2": "37cd4dd0",
+    "3": "9408bf9d",
+    "4": "7a6bcbe8",
+    "5": "d3628115",
+    "6": "73c67c47",
+    "-1": "a0a9ab60",
+    "-2": "4e86b536"
+   },
+   "model": "d0d15b3d"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": true,
+    "sLength": 24,
+    "sWidth": 0.7,
+    "sThick": 8.5,
+    "sRim": 0.8,
+    "sProfile": "lens",
+    "sNotch": 0.25,
+    "sNotchW": 0.1,
+    "sFront": 0.35,
+    "sBridge": 0.25,
+    "sEngines": 0.65,
+    "neck": 2.5,
+    "neckAngle": -5,
+    "neckChord": 8,
+    "neckWidth": 3.5,
+    "neckPos": 0,
+    "hull2": false,
+    "hLength": 25,
+    "hWidth": 7.5,
+    "hHeight": 8,
+    "hProfile": "teardrop",
+    "hTaper": 0.1,
+    "hJoin": 0.75,
+    "dish": 0.65,
+    "dishPos": -0.3,
+    "bay": 0.6,
+    "nacelles": 4,
+    "nLength": 26,
+    "nDiam": 1.4,
+    "nShape": "flattened",
+    "nCap": true,
+    "nGrille": false,
+    "nStrip": false,
+    "nMount": "saucer",
+    "nLevel": "split",
+    "pLen": 9,
+    "pAngle": 40,
+    "pSweep": -20,
+    "pShape": "twin",
+    "pChord": 0.35,
+    "nFore": 15.5,
+    "nSpread": 5,
+    "rollbar": true,
+    "pod": 0.05,
+    "wings": 0.9,
+    "wSweep": 60,
+    "saucer2": 0.75,
+    "s2Pos": 0.3,
+    "deckHeight": 1
+   },
+   "decks": [
+    8,
+    4,
+    3,
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6
+   ],
+   "id": "sd-reg-saucer-11",
+   "hull": {
+    "w": 43,
+    "h": 26,
+    "cells": "2a65cbf3"
+   },
+   "deckCells": {
+    "0": "456cd978",
+    "1": "456cd978",
+    "2": "456cd978",
+    "3": "456cd978",
+    "4": "724c8b2a",
+    "8": "2e6e432b",
+    "-1": "456cd978",
+    "-2": "456cd978",
+    "-3": "456cd978",
+    "-4": "724c8b2a",
+    "-5": "9cc71821",
+    "-6": "f7b53332"
+   },
+   "model": "c10efc1b"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": true,
+    "sLength": 14,
+    "sWidth": 1.4,
+    "sThick": 3,
+    "sRim": 0.4,
+    "sProfile": "slab",
+    "sNotch": 0.65,
+    "sNotchW": 0.55,
+    "sFront": 0.35,
+    "sBridge": 0.4,
+    "sEngines": 0.8,
+    "neck": 12,
+    "neckAngle": -30,
+    "neckChord": 8,
+    "neckWidth": 5,
+    "neckPos": 0.5,
+    "hull2": false,
+    "hLength": 18,
+    "hWidth": 11.5,
+    "hHeight": 8,
+    "hProfile": "wedge",
+    "hTaper": 0.5,
+    "hJoin": 0.6,
+    "dish": 0.5,
+    "dishPos": -0.2,
+    "bay": 0.1,
+    "nacelles": 0,
+    "nLength": 26,
+    "nDiam": 7.4,
+    "nShape": "cylinder",
+    "nCap": false,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "split",
+    "pLen": 7,
+    "pAngle": 70,
+    "pSweep": -30,
+    "pShape": "wing",
+    "pChord": 0.4,
+    "nFore": 9.5,
+    "nSpread": 6.5,
+    "rollbar": true,
+    "pod": 0.4,
+    "wings": 0.9,
+    "wSweep": -5,
+    "saucer2": 0.8,
+    "s2Pos": 0.6,
+    "deckHeight": 2.5
+   },
+   "decks": [
+    1,
+    0,
+    -1
+   ],
+   "id": "sd-reg-saucer-12",
+   "hull": {
+    "w": 13,
+    "h": 22,
+    "cells": "7a690d7d"
+   },
+   "deckCells": {
+    "0": "b4a9d624",
+    "1": "dababa6f",
+    "-1": "3daa1c15"
+   },
+   "model": "8903f9c7"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": true,
+    "sLength": 28,
+    "sWidth": 1.05,
+    "sThick": 8.5,
+    "sRim": 0.75,
+    "sProfile": "slab",
+    "sNotch": 0.2,
+    "sNotchW": 0.8,
+    "sFront": 0.05,
+    "sBridge": 1,
+    "sEngines": 0.65,
+    "neck": 10,
+    "neckAngle": 70,
+    "neckChord": 5,
+    "neckWidth": 2.5,
+    "neckPos": 0.1,
+    "hull2": true,
+    "hLength": 10,
+    "hWidth": 2,
+    "hHeight": 5.5,
+    "hProfile": "cigar",
+    "hTaper": 0.45,
+    "hJoin": 0.8,
+    "dish": 0.45,
+    "dishPos": 0.6,
+    "bay": 0,
+    "nacelles": 3,
+    "nLength": 18,
+    "nDiam": 6.8,
+    "nShape": "tapered",
+    "nCap": false,
+    "nGrille": false,
+    "nStrip": true,
+    "nMount": "saucer",
+    "nLevel": "level",
+    "pLen": 6.5,
+    "pAngle": 35,
+    "pSweep": 20,
+    "pShape": "wing",
+    "pChord": 0.55,
+    "nFore": -10,
+    "nSpread": 2.5,
+    "rollbar": true,
+    "pod": 1,
+    "wings": 0.55,
+    "wSweep": 35,
+    "saucer2": 0.4,
+    "s2Pos": 0.55,
+    "deckHeight": 1.75
+   },
+   "decks": [
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -3
+   ],
+   "id": "sd-reg-saucer-13",
+   "hull": {
+    "w": 41,
+    "h": 38,
+    "cells": "7bb890c9"
+   },
+   "deckCells": {
+    "0": "eb65d9ef",
+    "1": "deeae2f1",
+    "2": "b2303ecc",
+    "3": "4b54a7d4",
+    "4": "8d158c4b",
+    "5": "e094fd0e",
+    "6": "7ac3be36",
+    "7": "13318f52",
+    "8": "855e033a",
+    "-1": "deeae2f1",
+    "-2": "4a05fe1e",
+    "-3": "1623fc77"
+   },
+   "model": "6b49e8ea"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": false,
+    "sLength": 16,
+    "sWidth": 0.8,
+    "sThick": 8.5,
+    "sRim": 0.3,
+    "sProfile": "bowl",
+    "sNotch": 0.55,
+    "sNotchW": 0.3,
+    "sFront": 0.05,
+    "sBridge": 0.5,
+    "sEngines": 1,
+    "neck": 0,
+    "neckAngle": -20,
+    "neckChord": 4.5,
+    "neckWidth": 2.5,
+    "neckPos": 0.6,
+    "hull2": false,
+    "hLength": 20,
+    "hWidth": 9,
+    "hHeight": 7,
+    "hProfile": "teardrop",
+    "hTaper": 0.7,
+    "hJoin": 0.25,
+    "dish": 0.4,
+    "dishPos": -0.1,
+    "bay": 0.5,
+    "nacelles": 4,
+    "nLength": 27,
+    "nDiam": 1.6,
+    "nShape": "cylinder",
+    "nCap": true,
+    "nGrille": false,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "level",
+    "pLen": 9.5,
+    "pAngle": 5,
+    "pSweep": -25,
+    "pShape": "strut",
+    "pChord": 0.15,
+    "nFore": 13.5,
+    "nSpread": 5,
+    "rollbar": true,
+    "pod": 0.55,
+    "wings": 1,
+    "wSweep": 60,
+    "saucer2": 0.15,
+    "s2Pos": 0.45,
+    "deckHeight": 2.25
+   },
+   "decks": [
+    1,
+    0,
+    -1
+   ],
+   "id": "sd-reg-saucer-14",
+   "hull": {
+    "w": 41,
+    "h": 39,
+    "cells": "396ec871"
+   },
+   "deckCells": {
+    "0": "7e4c2d4e",
+    "1": "8c340d67",
+    "-1": "8c340d67"
+   },
+   "model": "6ebcf4f2"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": false,
+    "sLength": 23,
+    "sWidth": 1.1,
+    "sThick": 7.5,
+    "sRim": 0.2,
+    "sProfile": "lens",
+    "sNotch": 0.65,
+    "sNotchW": 0.65,
+    "sFront": 0.15,
+    "sBridge": 0.1,
+    "sEngines": 0.05,
+    "neck": 8.5,
+    "neckAngle": 70,
+    "neckChord": 2.5,
+    "neckWidth": 2.5,
+    "neckPos": 0.85,
+    "hull2": false,
+    "hLength": 9,
+    "hWidth": 5,
+    "hHeight": 10.5,
+    "hProfile": "cigar",
+    "hTaper": 0.55,
+    "hJoin": 0.95,
+    "dish": 0.95,
+    "dishPos": -0.6,
+    "bay": 0.7,
+    "nacelles": 4,
+    "nLength": 25,
+    "nDiam": 4.6,
+    "nShape": "segmented",
+    "nCap": true,
+    "nGrille": false,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "above",
+    "pLen": 7.5,
+    "pAngle": 10,
+    "pSweep": -35,
+    "pShape": "strut",
+    "pChord": 0.4,
+    "nFore": 4.5,
+    "nSpread": 5.5,
+    "rollbar": false,
+    "pod": 0.8,
+    "wings": 0.7,
+    "wSweep": 0,
+    "saucer2": 0.4,
+    "s2Pos": 0.85,
+    "deckHeight": 2.75
+   },
+   "decks": [
+    3,
+    2,
+    1,
+    0,
+    -1
+   ],
+   "id": "sd-reg-saucer-15",
+   "hull": {
+    "w": 31,
+    "h": 40,
+    "cells": "ba5c4158"
+   },
+   "deckCells": {
+    "0": "70449208",
+    "1": "589227e8",
+    "2": "3f12c8b4",
+    "3": "0abb9176",
+    "-1": "b05db308"
+   },
+   "model": "2fb6ebec"
+  },
+  {
+   "kit": "generic/saucer",
+   "from": "random",
+   "params": {
+    "saucer": true,
+    "sLength": 36,
+    "sWidth": 1.3,
+    "sThick": 7.5,
+    "sRim": 0.8,
+    "sProfile": "bowl",
+    "sNotch": 0.05,
+    "sNotchW": 0.65,
+    "sFront": 0.35,
+    "sBridge": 0.9,
+    "sEngines": 0.85,
+    "neck": 4,
+    "neckAngle": -10,
+    "neckChord": 7.5,
+    "neckWidth": 0.5,
+    "neckPos": 0.4,
+    "hull2": false,
+    "hLength": 40,
+    "hWidth": 10.5,
+    "hHeight": 8,
+    "hProfile": "cigar",
+    "hTaper": 0.15,
+    "hJoin": 0.5,
+    "dish": 0.1,
+    "dishPos": 0.2,
+    "bay": 0.45,
+    "nacelles": 2,
+    "nLength": 24,
+    "nDiam": 5.2,
+    "nShape": "blade",
+    "nCap": true,
+    "nGrille": true,
+    "nStrip": true,
+    "nMount": "hull2",
+    "nLevel": "above",
+    "pLen": 14,
+    "pAngle": 80,
+    "pSweep": 35,
+    "pShape": "twin",
+    "pChord": 0.55,
+    "nFore": -4,
+    "nSpread": 6,
+    "rollbar": true,
+    "pod": 0.95,
+    "wings": 0.5,
+    "wSweep": 45,
+    "saucer2": 0.7,
+    "s2Pos": 0.65,
+    "deckHeight": 1.75
+   },
+   "decks": [
+    11,
+    10,
+    9,
+    8,
+    7,
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -3,
+    -4
+   ],
+   "id": "sd-reg-saucer-16",
+   "hull": {
+    "w": 37,
+    "h": 49,
+    "cells": "4168cf3d"
+   },
+   "deckCells": {
+    "0": "736d6afd",
+    "1": "47f24eb3",
+    "2": "01eec6ad",
+    "7": "c5acf886",
+    "8": "a5a6e7c1",
+    "9": "761ceb1f",
+    "10": "70965657",
+    "11": "39086ec3",
+    "-1": "736d6afd",
+    "-2": "736d6afd",
+    "-3": "44be277c",
+    "-4": "893e8546"
+   },
+   "model": "71abc51c"
+  }
+ ]
+}
